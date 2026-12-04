@@ -148,7 +148,7 @@ Ayrıntılar [`NOTES-entegrasyon.md`](NOTES-entegrasyon.md) dosyasında.
 
 ## Lisans
 
-**Kod:** lisans henüz belirlenmedi.
+**Kod:** [MIT](LICENSE). MIT lisansı yalnızca bu depodaki kodu (sunucu, ETL betikleri, testler) kapsar; aşağıdaki verileri kapsamaz.
 
 **Veri:** Her kaynak kendi lisansına tabidir; ayrıntı [`SOURCES.md`](SOURCES.md) dosyasında.
 - OpenITI metinleri: CC BY-NC-SA 4.0 (ticari olmayan).
