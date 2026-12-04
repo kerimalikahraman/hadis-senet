@@ -232,5 +232,5 @@ Depoda kaynaklardan türetilmiş birkaç küçük dosya var. Bunlar MIT kapsamı
 - **`data/processed/ravi_id_map.csv` ve `data/processed/manual_review_*.csv`:** Ravi adları, tabaka, vefat ve derece bilgisi.
   - Takrîb'den (OpenITI) türetilenler CC BY-NC-SA 4.0.
   - Ravi veri setinden (`hadith_narrators`) türetilenler Kaggle'da CC0. Asıl kaynak muslimscholars.info'nun koşulları belirsiz.
-- **`eval/gold/isnad_gold_TASLAK.jsonl`, `eval/etiket_araci/ornek_ekran.html` ve testlerdeki kısa alıntılar:** Buhârî ve Müslim isnad metinleri. Open Hadith Data'dan alındı, lisansı ODbL 1.0 / DbCL 1.0.
+- **`eval/gold/isnad_gold_TASLAK.jsonl`, `eval/etiket_araci/ornek_ekran.html`, `docs/` altındaki Buhârî 1 örneği ve testlerdeki kısa alıntılar:** Buhârî ve Müslim isnad metinleri. `docs/` örneğindeki ravi bilgileri Takrîb kaynaklıdır (CC BY-NC-SA 4.0). Open Hadith Data'dan alındı, lisansı ODbL 1.0 / DbCL 1.0.
 - **`data/raw/tanzil_quran/meal/meal_listesi.tsv`:** Tanzil'in çeviri sayfasından alınmış meal ve mütercim adları.
