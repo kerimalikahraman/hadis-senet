@@ -1,0 +1,13 @@
+islem,eski_ravi_id,eski_takrib_no,eski_kaggle_id,yeni_takrib_no,yeni_kaggle_id,eski_ad,yeni_ad,gerekce
+eslesme_degisikligi_engellendi,6683,2690,30547,2691,38263,سويد بن سعيد بن سهل الهروي الأصل ثم الحدثاني والمثلثة,سويد بن سعيد آخر يقال له الطحان,yeni_eslestirme_mevcut_ravi_id_ciftini_boluyor_veya_degistiriyor
+eslesme_degisikligi_engellendi,7317,1138,38141,,,حجاج بن أبي منيع يوسف وقيل عبيد الله بن أبي زياد الرصافي,,yeni_eslestirme_mevcut_ravi_id_ciftini_boluyor_veya_degistiriyor
+eslesme_degisikligi_engellendi,7359,2973,38281,2974,38280,الضحاك بن عثمان بن الضحاك بن عثمان الحزامي حفيد الذي قبله كان علامة أخباريا صدوقا,الضحاك بن عثمان العزربي غير مشهور,yeni_eslestirme_mevcut_ravi_id_ciftini_boluyor_veya_degistiriyor
+eslesme_degisikligi_engellendi,7485,1567,11279,1544,17018,حميد الشامي وهو بن أبي حميد الحمصي,حميد بن أبي حميد الطويل أبو عبيدة البصري اختلف في اسم أبيه على نحو عشرة أقوال,yeni_eslestirme_mevcut_ravi_id_ciftini_boluyor_veya_degistiriyor
+eslesme_degisikligi_engellendi,7554,2974,38280,2973,38281,الضحاك بن عثمان العزربي غير مشهور,الضحاك بن عثمان بن الضحاك بن عثمان الحزامي حفيد الذي قبله كان علامة أخباريا صدوقا,yeni_eslestirme_mevcut_ravi_id_ciftini_boluyor_veya_degistiriyor
+eslesme_degisikligi_engellendi,7689,2691,38263,2690,30547,سويد بن سعيد آخر يقال له الطحان,سويد بن سعيد بن سهل الهروي الأصل ثم الحدثاني والمثلثة,yeni_eslestirme_mevcut_ravi_id_ciftini_boluyor_veya_degistiriyor
+eslesme_degisikligi_engellendi,8145,1544,13888,,11279,حميد بن أبي حميد الطويل أبو عبيدة البصري اختلف في اسم أبيه على نحو عشرة أقوال,,yeni_eslestirme_mevcut_ravi_id_ciftini_boluyor_veya_degistiriyor
+eslesme_degisikligi_engellendi,8157,4511,15871,,28393,عثمان بن قيس يروي عنه حجاج بن حسان,,yeni_eslestirme_mevcut_ravi_id_ciftini_boluyor_veya_degistiriyor
+eslesme_degisikligi_engellendi,8326,1545,17018,1567,,حميد بن زادويه بالزاي,حميد الشامي وهو بن أبي حميد الحمصي,yeni_eslestirme_mevcut_ravi_id_ciftini_boluyor_veya_degistiriyor
+birlesme_onerisi_engellendi,8493,3122,,3122,1806,عباد بن بشر بن وقش والقاف وبمعجمة الأنصاري من قدماء الصحابة أسلم قبل الهجرة وشهد بدرا وأبلى يوم اليمامة فاستشهد بها,عباد بن بشر بن وقش بن زغبة,skor=100.0; isim=95.0; baba_eslesti; tabaka=1
+birlesme_onerisi_engellendi,10008,,1806,3122,1806,عباد بن بشر بن وقش بن زغبة,عباد بن بشر بن وقش والقاف وبمعجمة الأنصاري من قدماء الصحابة أسلم قبل الهجرة وشهد بدرا وأبلى يوم اليمامة فاستشهد بها,skor=100.0; isim=95.0; baba_eslesti; tabaka=1
+birlesme_onerisi_engellendi,21020,,28393,4511,28393,عثمان بن قيس,عثمان بن قيس يروي عنه حجاج بن حسان,skor=100.0; isim=100.0; baba_eslesti; tabaka=8

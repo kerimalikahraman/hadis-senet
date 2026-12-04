@@ -1,0 +1,7 @@
+kaynak_id: openiti_takrib
+Ad: Takrîbü't-Tehzîb — İbn Hacer el-Askalânî (OpenITI mARkdown, Muhammed Avvâme tahkiki)
+Kaynak URL: https://raw.githubusercontent.com/OpenITI/0875AH/ac6118d964fa8b47565fb444e7471967b213dede/data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.TaqribTahdhib/0852IbnHajarCasqalani.TaqribTahdhib.JK000121-ara1.completed
+İndirme tarihi: 2026-12-03
+Sürüm/commit: ac6118d964fa8b47565fb444e7471967b213dede (2025-11-28, JK000121-ara1.completed PRIMARY_VERSION CLEANED_VERSION)
+Lisans: CC BY-NC-SA 4.0 — OpenITI corpus sürüm lisansı (https://zenodo.org/records/17767721, 2025.1.9; depoda ayrıca LICENSE dosyası yok). Ticari olmayan kullanım + atıf + aynı lisans. (kaynak baskı: Dârü'r-Reşîd 1986, thk. Muhammed Avvâme)
+Kapsam: Takrîbü't-Tehzîb tam metni, mARkdown işaretli (### $ madde başları, ### $$$ atıflar, PageV01P... sayfa numaraları, Kütüb-i Sitte rumuzları).

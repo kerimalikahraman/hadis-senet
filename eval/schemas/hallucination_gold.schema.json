@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hadis-senet.local/eval/schemas/hallucination_gold.schema.json",
+  "title": "Halüsinasyon Denetim Altın Set Kaydı (JSONL satırı)",
+  "description": "30 uçtan uca analiz raporunun halüsinasyon kontrolü (hedef %100 araç çıktısına bağlı) için kayıt şeması.",
+  "type": "object",
+  "required": [
+    "rapor_id",
+    "rapor_yolu",
+    "arac_kayit_yolu",
+    "durum",
+    "beklenen_uydurma_iddialar",
+    "etiketleyen",
+    "tarih",
+    "not"
+  ],
+  "properties": {
+    "rapor_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Benzersiz rapor kimliği (ör. 'HAL-001')"
+    },
+    "hadith_id": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Analiz edilen hadisin hadith.id kimliği (varsa)"
+    },
+    "isnad_ham": {
+      "type": ["string", "null"],
+      "description": "Raporun dayandığı orijinal isnad metni (varsa)"
+    },
+    "rapor_yolu": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Markdown rapor dosyasının proje köküne göre göreli yolu"
+    },
+    "arac_kayit_yolu": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Aynı oturumdaki MCP araç çağrı kaydı JSONL dosyasının göreli yolu"
+    },
+    "durum": {
+      "type": "string",
+      "enum": ["etiketlenmedi", "taslak_inceleniyor", "etiketlendi", "atlandi"]
+    },
+    "beklenen_uydurma_iddialar": {
+      "type": "array",
+      "description": "Elle doğrulanan kayda bağlanamayan (halüsinasyon) iddialar; tam bağlı raporda boş liste []",
+      "items": {
+        "type": "object",
+        "required": ["tur", "metin", "aciklama"],
+        "properties": {
+          "tur": {
+            "type": "string",
+            "enum": ["ravi", "cerh_tadil", "tarih", "kaynak", "diger"]
+          },
+          "metin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aciklama": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "etiketleyen": {
+      "type": ["string", "null"]
+    },
+    "tarih": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "not": {
+      "type": ["string", "null"]
+    }
+  },
+  "additionalProperties": false
+}

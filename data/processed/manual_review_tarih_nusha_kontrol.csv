@@ -1,0 +1,342 @@
+ravi_id,takrib_no,takrib_ifadesi,kaggle_degeri,secilen,gerekce,nusha2_vefat,db_vefat,durum
+8181,1959,مات بالباديه سنه خمس واربعين اهمله المزي,,,takrib_tabaka_yok_yuzyil_belirsiz,,,acik_yuzyil_belirsiz
+8499,3288,وقتل بها بعد قتل مصعب بن الزبير سنه احدي وسبعين يقال انه الذي روي عنه الدشتكي قال رايت رجلا بخراسان عليه عمامه سوداء يقو,,,takrib_tabaka_yok_yuzyil_belirsiz,,,acik_yuzyil_belirsiz
+8599,6409,ومات سنه ثلاث وسبعين وله اربع وستون,,,takrib_tabaka_yok_yuzyil_belirsiz,,,acik_yuzyil_belirsiz
+8611,6623,مات سنه احدي وستين وله سبع وخمسون سنه,,,takrib_tabaka_yok_yuzyil_belirsiz,,,acik_yuzyil_belirsiz
+7954,3377,مات سنه اثنتين ومائه,102,102,tabaka_7_aralik_disi_metin_kontrol,102,102,kapandi_nusha_uyumlu
+3237,2293,مات بعد الخمسين,100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+3394,4919,مات بعد المائتين,100,,kaggle_tabaka_8_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+3444,1952,مات بعد الثمانين,100,,kaggle_tabaka_8_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+3530,4627,مات بعد الثمانين,100,,kaggle_tabaka_8_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+3575,7570,مات بمكه,100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+4094,4492,(takribde_kesin_yil_yok),74,,kaggle_tabaka_5_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+4495,3986,قتل بعد التسعين,90,,kaggle_tabaka_6_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+4869,7269,مات سنه بضع وثلاثين,130,,kaggle_tabaka_9_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+4889,4275,(takribde_kesin_yil_yok),100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+4893,4124,مات في خلافه المنصور,100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+4918,752,مات قديما فروي ابوه عنه,100,,kaggle_tabaka_8_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+4951,5343,مات في حدود الخمسين,100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+4962,442,مات في حدود الخمسين,100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+4970,1995,مات بعد الخمسين,100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+5012,5611,مات في اخر خلافه المنصور,100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+5095,1785,مات بعد الثمانين,100,,kaggle_tabaka_8_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+5290,391,قتل اباه من الثامنه,100,,kaggle_tabaka_8_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+5349,3573,مات في خلافه ابي جعفر,100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+5779,992,قتل بصفين وقيل له صحبه,136,,kaggle_tabaka_2_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+5840,2101,مات بعد الخمسين,100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+5993,6149,(takribde_kesin_yil_yok),100,,kaggle_tabaka_11_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+6140,7540,ومات في حدود السبعين ووهم من قال مات بعد المائه ذاك حفيده يحيي بن علي,129,,kaggle_tabaka_1_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+7294,5953,مات قبل المائتين ووهم من خلطه بالذي قبله,100,,kaggle_tabaka_8_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+7317,1138,(takribde_kesin_yil_yok),159,,kaggle_tabaka_10_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+7540,5263,(takribde_kesin_yil_yok),100,,kaggle_tabaka_7_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+7550,1547,(takribde_kesin_yil_yok),89,,kaggle_tabaka_6_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+7641,6059,(takribde_kesin_yil_yok),123,,kaggle_tabaka_10_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+7659,5391,قتل في خلافه معاويه,50,,kaggle_tabaka_3_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+7772,7699,(takribde_kesin_yil_yok),50,,kaggle_tabaka_3_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+8044,6844,مات سنه بضع ومائه,62,,kaggle_tabaka_5_uyumsuz_null_birakildi,,,kapandi_takribde_yil_yok
+8884,,(yalniz_kaggle),44,,kaggle_tabaka_4_uyumsuz_null_birakildi,,,acik_yalniz_kaggle
+9207,,(yalniz_kaggle),-18,,kaggle_tabaka_1_uyumsuz_null_birakildi,,,acik_yalniz_kaggle
+21022,,(yalniz_kaggle),100,,kaggle_tabaka_9_uyumsuz_null_birakildi,,,acik_yalniz_kaggle
+23196,,(yalniz_kaggle),290,,kaggle_tabaka_10_uyumsuz_null_birakildi,,,acik_yalniz_kaggle
+7661,7703,مات بعد سنه عشرين,120,220,takrib_esas_alindi (fark=100),220,220,kapandi_nusha_uyumlu
+7667,1682,مات سنه اثنتين وعشرين,122,222,takrib_esas_alindi (fark=100),222,222,kapandi_nusha_uyumlu
+7723,6765,مات سنه ثمانين وقد قارب المائه,80,180,takrib_esas_alindi (fark=100),180,180,kapandi_nusha_uyumlu
+7726,6877,مات سنه خمس عشره ومائه وله تسعون سنه,215,115,takrib_esas_alindi (fark=100); tabaka_9_aralik_disi,115,115,kapandi_nusha_uyumlu
+7730,4075,مات سنه اربع وعشرين,124,224,takrib_esas_alindi (fark=100),224,224,kapandi_nusha_uyumlu
+7731,5110,مات سنه اربع وعشرين,124,224,takrib_esas_alindi (fark=100),224,224,kapandi_nusha_uyumlu
+7737,1815,مات سنه ثلاث وعشرين,123,223,takrib_esas_alindi (fark=100),223,223,kapandi_nusha_uyumlu
+7739,3421,مات سنه خمس وثلاثين,135,235,takrib_esas_alindi (fark=100),235,235,kapandi_nusha_uyumlu
+7744,5709,مات سنه ثلاثمائه وله ست وتسعون سنه,200,300,takrib_esas_alindi (fark=100),300,300,kapandi_nusha_uyumlu
+7785,1755,مات سنه عشرين,120,220,takrib_esas_alindi (fark=100),220,220,kapandi_nusha_uyumlu
+7853,1078,مات سنه احدي وثلاثين وثلاثمائه,231,331,takrib_esas_alindi (fark=100),331,331,kapandi_nusha_uyumlu
+7885,3184,ومات سنه اثنتين وسبعين وثلاثمائه,272,372,takrib_esas_alindi (fark=100),372,372,kapandi_nusha_uyumlu
+7926,4194,مات سنه ثمان وعشرين وهو بن احدي وتسعين سنه,128,228,takrib_esas_alindi (fark=100),228,228,kapandi_nusha_uyumlu
+7664,5603,مات سنه احدي او اثنتين وثلاثين وله بضع وثمانون,132,231,takrib_esas_alindi (fark=99),231,231,kapandi_nusha_uyumlu
+7728,1789,مات سنه احدي او اثنتين وعشرين,122,221,takrib_esas_alindi (fark=99),221,221,kapandi_nusha_uyumlu
+7656,4436,مات سنه سبع وثمانين ويقال بعد التسعين وقد قارب المائه,177,87,takrib_esas_alindi (fark=90),87,87,kapandi_nusha_uyumlu
+7668,6501,مات سنه اربع وثلاثين وقد جاز التسعين,324,234,takrib_esas_alindi (fark=90),234,234,kapandi_nusha_uyumlu
+7669,4918,مات سنه اثنتين وستين وقد جاوز التسعين,352,262,takrib_esas_alindi (fark=90),262,262,kapandi_nusha_uyumlu
+7741,4758,مات سنه احدي ومائتين وقد جاوز التسعين,291,201,takrib_esas_alindi (fark=90),201,201,kapandi_nusha_uyumlu
+7745,4889,مات في شوال سنه اربع وستين وقد قارب التسعين,354,264,takrib_esas_alindi (fark=90),264,264,kapandi_nusha_uyumlu
+7746,5286,مات سنه ثمان وستين وقد قارب التسعين,358,268,takrib_esas_alindi (fark=90),268,268,kapandi_nusha_uyumlu
+7666,1445,مات قريبا من سنه ثمانين,100,180,takrib_esas_alindi (fark=80),180,180,kapandi_nusha_uyumlu
+7727,1619,مات سنه ست وثمانين ومولده سنه عشرين,106,186,takrib_esas_alindi (fark=80),186,186,kapandi_nusha_uyumlu
+7743,3189,مات سنه احدي وسبعين وقد بلغ ثمانيا وثمانين سنه,351,271,takrib_esas_alindi (fark=80),271,271,kapandi_nusha_uyumlu
+7910,2029,مات سنه سبع وثلاثمائه,232,307,takrib_esas_alindi (fark=75),307,307,kapandi_nusha_uyumlu
+7740,3862,مات سنه ست وخمسين وقيل بعدها وقيل جاز المائه ولم يصح وكان رجلا صالحا,100,156,takrib_esas_alindi (fark=56),156,156,kapandi_nusha_uyumlu
+8296,5704,مات بن جناد سنه ست وسبعين ومربع سنه ست وخمسين,332,276,takrib_esas_alindi (fark=56),276,276,kapandi_nusha_uyumlu
+7884,601,ومات سنه خمس وستين,119,65,takrib_esas_alindi (fark=54),65,65,kapandi_nusha_uyumlu
+7766,1715,مات سنه ثلاث وخمسين,200,253,takrib_esas_alindi (fark=53),253,253,kapandi_nusha_uyumlu
+7742,5688,مات سنه ثمان وثلاثين وقيل قبل ذلك وعاش تسعين سنه,290,238,takrib_esas_alindi (fark=52),238,238,kapandi_nusha_uyumlu
+5276,4483,مات سنه ثنتين وخمسين,105,152,takrib_esas_alindi (fark=47),152,152,kapandi_nusha_uyumlu
+7783,3626,قتل معه سنه ثلاث وسبعين,30,73,takrib_esas_alindi (fark=43),73,73,kapandi_nusha_uyumlu
+7670,1249,مات قريبا من سنه ثلاثين وقيل ان البخاري روي عنه,200,230,takrib_esas_alindi (fark=30),230,230,kapandi_nusha_uyumlu
+7729,2602,مات سنه ثلاث وثلاثين,163,133,takrib_esas_alindi (fark=30),133,133,kapandi_nusha_uyumlu
+7732,445,مات سنه اربع وتسعين وقيل قبلها,164,194,takrib_esas_alindi (fark=30),194,194,kapandi_nusha_uyumlu
+7738,1622,مات سنه احدي وتسعين ولم يستكمل السبعين,161,191,takrib_esas_alindi (fark=30),191,191,kapandi_nusha_uyumlu
+7797,6436,ومات سنه ثلاثين وقيل بعد ذلك حتي قال المدائني مات سنه ستين قال هو اخر من مات من البدريين,60,30,takrib_esas_alindi (fark=30),30,30,kapandi_nusha_uyumlu
+7765,2124,مات سنه ثلاثين ومائتين,203,230,takrib_esas_alindi (fark=27),230,230,kapandi_nusha_uyumlu
+7725,7097,ومات قبله مات هو سنه ست وعشرين,100,126,takrib_esas_alindi (fark=26),126,126,kapandi_nusha_uyumlu
+7833,8425,مات سنه اثنتين وعشرين وقيل سنه خمس واربعين,145,122,takrib_esas_alindi (fark=23),122,122,kapandi_nusha_uyumlu
+7733,948,مات سنه ست وقيل سبع ومائتين ومولده سنه عشرين وقيل سنه ثلاثين,227,206,takrib_esas_alindi (fark=21),206,206,kapandi_nusha_uyumlu
+7782,4303,مات بالمدينه سنه سبع وثمانين,66,87,takrib_esas_alindi (fark=21),87,87,kapandi_nusha_uyumlu
+1711,3067,مات سنه احدي وعسرين,201,221,takrib_esas_alindi (fark=20),221,221,kapandi_nusha_uyumlu
+7784,1906,توفي قريبا من سنه عشرين,100,120,takrib_esas_alindi (fark=20),120,120,kapandi_nusha_uyumlu
+7798,6426,مات سنه اثنتين وتسعين وقيل سنه احدي,72,92,takrib_esas_alindi (fark=20),92,92,kapandi_nusha_uyumlu
+8294,4154,مات سنه سبع وعشرين,107,127,takrib_esas_alindi (fark=20),127,127,kapandi_nusha_uyumlu
+7781,8621,وماتت سنه ست وثلاثين وقيل في خلافه معاويه وهو الصحيح,52,36,takrib_esas_alindi (fark=16),36,36,kapandi_nusha_uyumlu
+6623,923,مات قريبا من سنه خمس عشره ومائه,100,115,takrib_esas_alindi (fark=15),115,115,kapandi_nusha_uyumlu
+6243,1467,مات سنه اثنتين وثمانين وقيل خمس وتسعين وقيل غير ذلك,95,82,takrib_esas_alindi (fark=13),82,82,kapandi_nusha_uyumlu
+6283,6762,مات سنه ثمان وخمسين وقيل بعد السبعين,170,158,takrib_esas_alindi (fark=12),158,158,kapandi_nusha_uyumlu
+8128,6666,مات سنه اثنتين وستين,50,62,takrib_esas_alindi (fark=12),62,62,kapandi_nusha_uyumlu
+8242,3886,مات سنه اثنتي عشره,200,212,takrib_esas_alindi (fark=12),212,212,kapandi_nusha_uyumlu
+6634,1464,مات سنه اثنتين وعشرين,211,222,takrib_esas_alindi (fark=11),222,222,kapandi_nusha_uyumlu
+7591,2253,مات بالمدينه سنه ثلاث او اربع او خمس وستين وقيل سنه اربع وسبعين,74,63,takrib_esas_alindi (fark=11),63,63,kapandi_nusha_uyumlu
+5847,6403,مات سنه تسعين او قبلها او بعدها,200,190,takrib_esas_alindi (fark=10),190,190,kapandi_nusha_uyumlu
+5849,1266,مات سنه احدي وثمانين وقد جاوز التسعين,171,181,takrib_esas_alindi (fark=10),181,181,kapandi_nusha_uyumlu
+6160,2133,مات سنه ثمان وستين او وسبعين وله خمس وثمانون سنه بالكوفه,78,68,takrib_esas_alindi (fark=10),68,68,kapandi_nusha_uyumlu
+6187,2884,مات بعد سنه ثلاثين او بعد الاربعين,140,130,takrib_esas_alindi (fark=10),130,130,kapandi_nusha_uyumlu
+6284,5961,مات سنه ثمان وستين,158,168,takrib_esas_alindi (fark=10),168,168,kapandi_nusha_uyumlu
+6309,1944,مات بعد سنه ثمانين وقد جاز التسعين,170,180,takrib_esas_alindi (fark=10),180,180,kapandi_nusha_uyumlu
+6595,2120,مات سنه خمس او ثمان واربعين وقيل بعد الخمسين,55,45,takrib_esas_alindi (fark=10),45,45,kapandi_nusha_uyumlu
+6625,7568,مات سنه اثنتين وعشرين وقد جاز التسعين,212,222,takrib_esas_alindi (fark=10),222,222,kapandi_nusha_uyumlu
+6695,3833,مات سنه ثمان وستين,58,68,takrib_esas_alindi (fark=10),68,68,kapandi_nusha_uyumlu
+6697,6672,مات سنه اربع وستين,74,64,takrib_esas_alindi (fark=10),64,64,kapandi_nusha_uyumlu
+7000,8688,وماتت بها ودفنت سنه احدي وخمسين علي الصحيح,61,51,takrib_esas_alindi (fark=10),51,51,kapandi_nusha_uyumlu
+7357,6255,مات سنه ثلاثين,220,230,takrib_esas_alindi (fark=10),230,230,kapandi_nusha_uyumlu
+5830,2911,مات سنه احدي وسبعين وقيل ثمانين او بعدها,180,171,takrib_esas_alindi (fark=9),171,171,kapandi_nusha_uyumlu
+6192,888,مات سنه سبع ويقال سنه ثمان وعشرين,118,127,takrib_esas_alindi (fark=9),127,127,kapandi_nusha_uyumlu
+6694,1904,مات في اول خلافه عمر وقيل في اخرها سنه ثلاث وعشرين,14,23,takrib_esas_alindi (fark=9),23,23,kapandi_nusha_uyumlu
+7024,4605,مات سنه اربع وتسعين وقيل بعد ذلك,103,94,takrib_esas_alindi (fark=9),94,94,kapandi_nusha_uyumlu
+7658,1662,مات سنه خمس ويقال تسع وعشرين,134,125,takrib_esas_alindi (fark=9),125,125,kapandi_nusha_uyumlu
+5743,3827,مات سنه ثماني عشره,110,118,takrib_esas_alindi (fark=8),118,118,kapandi_nusha_uyumlu
+5820,3160,مات سنه ثماني عشره,110,118,takrib_esas_alindi (fark=8),118,118,kapandi_nusha_uyumlu
+6183,3405,مات سنه ثماني عشره وله سبع وتسعون سنه علي الصحيح,110,118,takrib_esas_alindi (fark=8),118,118,kapandi_nusha_uyumlu
+6329,676,مات سنه ثماني عشره وله ثمان وستون سنه,210,218,takrib_esas_alindi (fark=8),218,218,kapandi_nusha_uyumlu
+6346,7211,مات سنه ثماني عشره,210,218,takrib_esas_alindi (fark=8),218,218,kapandi_nusha_uyumlu
+6769,4801,مات سنه ثماني عشره,210,218,takrib_esas_alindi (fark=8),218,218,kapandi_nusha_uyumlu
+7736,744,مات سنه احدي او اثنتي عشره وقيل سنه تسع عشره,219,211,takrib_esas_alindi (fark=8),211,211,kapandi_nusha_uyumlu
+7826,7180,ومات بها سنه احدي او اثنتين وخمسين,59,51,takrib_esas_alindi (fark=8),51,51,kapandi_nusha_uyumlu
+7671,3248,مات سنه اثنتين ويقال سبع وثلاثين,239,232,takrib_esas_alindi (fark=7),232,232,kapandi_nusha_uyumlu
+7735,1358,مات سنه تسع ويقال سبع وخمسين,166,159,takrib_esas_alindi (fark=7),159,159,kapandi_nusha_uyumlu
+5714,8554,وماتت سنه خمسين علي الصحيح,56,50,takrib_esas_alindi (fark=6),50,50,kapandi_nusha_uyumlu
+6184,4761,مات سنه ثماني عشره علي الصحيح,112,118,takrib_esas_alindi (fark=6),118,118,kapandi_nusha_uyumlu
+6194,5112,مات سنه ثماني عشره ومائه وقيل قبلها,112,118,takrib_esas_alindi (fark=6),118,118,kapandi_nusha_uyumlu
+6274,7222,مات سنه ست ومائتين,200,206,takrib_esas_alindi (fark=6),206,206,kapandi_nusha_uyumlu
+6278,4262,مات سنه اربع ويقال سنه ست ومائتين,210,204,takrib_esas_alindi (fark=6),204,204,kapandi_nusha_uyumlu
+6331,7858,مات سنه ثماني عشره,212,218,takrib_esas_alindi (fark=6),218,218,kapandi_nusha_uyumlu
+6333,3738,مات سنه ثماني عشره وله ثمان وسبعون سنه,212,218,takrib_esas_alindi (fark=6),218,218,kapandi_nusha_uyumlu
+6334,3176,مات سنه اربعين,246,240,takrib_esas_alindi (fark=6),240,240,kapandi_nusha_uyumlu
+6345,4468,مات سنه ثماني عشره,212,218,takrib_esas_alindi (fark=6),218,218,kapandi_nusha_uyumlu
+6612,6774,مات سنه ثماني عشره,112,118,takrib_esas_alindi (fark=6),118,118,kapandi_nusha_uyumlu
+6624,5401,مات سنه ثماني عشره وقيل تسع عشره وكان مولده سنه ثلاثين وهو من كبار شيوخ البخاري,212,218,takrib_esas_alindi (fark=6),218,218,kapandi_nusha_uyumlu
+6635,6802,مات سنه ثماني عشره علي الصحيح,212,218,takrib_esas_alindi (fark=6),218,218,kapandi_nusha_uyumlu
+7005,2838,مات سنه تسع وخمسين,53,59,takrib_esas_alindi (fark=6),59,59,kapandi_nusha_uyumlu
+7057,1603,مات سنه ثماني عشره,112,118,takrib_esas_alindi (fark=6),118,118,kapandi_nusha_uyumlu
+7734,908,مات سنه خمس ويقال ست وسبعين,181,175,takrib_esas_alindi (fark=6),175,175,kapandi_nusha_uyumlu
+7834,4489,مات سنه ثماني عشره,112,118,takrib_esas_alindi (fark=6),,118,acik_yuzyil_kaggle_tabakasindan
+1936,646,مات سنه خمس وعشرين او ثلاثين,130,125,takrib_esas_alindi (fark=5),125,125,kapandi_nusha_uyumlu
+1946,1854,مات سنه ثمان وقيل ثلاث عشره,113,108,takrib_esas_alindi (fark=5),108,108,kapandi_nusha_uyumlu
+1950,861,مات سنه خمسين وقيل ثلاث او خمس وخمسين,155,150,takrib_esas_alindi (fark=5),150,150,kapandi_nusha_uyumlu
+1954,1105,مات سنه ثلاث او ثمان وثلاثين,138,133,takrib_esas_alindi (fark=5),133,133,kapandi_nusha_uyumlu
+2000,3239,مات سنه خمس وثلاثين وهو بن سبعين سنه,130,135,takrib_esas_alindi (fark=5),135,135,kapandi_nusha_uyumlu
+2018,2333,مات سنه ثلاث او ثمان وستين,168,163,takrib_esas_alindi (fark=5),163,163,kapandi_nusha_uyumlu
+2059,1816,مات سنه ستين وقيل خمس وستين,165,160,takrib_esas_alindi (fark=5),160,160,kapandi_nusha_uyumlu
+3727,2243,مات بارض الشام سنه خمس عشره وقيل غير ذلك,20,15,takrib_esas_alindi (fark=5),15,15,kapandi_nusha_uyumlu
+3730,5395,ومات سنه ثمان وخمسين وقيل قبلها,53,58,takrib_esas_alindi (fark=5),58,58,kapandi_nusha_uyumlu
+3738,3919,مات سنه ستين وقيل سنه خمس وستين,165,160,takrib_esas_alindi (fark=5),160,160,kapandi_nusha_uyumlu
+5750,2118,مات سنه تسع عشره وقيل سنه اربع وعشرين وله ست وثلاثون سنه,124,119,takrib_esas_alindi (fark=5),119,119,kapandi_nusha_uyumlu
+5755,5182,مات سنه سبع ويقال خمس عشره ومائه,122,117,takrib_esas_alindi (fark=5),117,117,kapandi_nusha_uyumlu
+6633,104,مات سنه سبع عشره وقيل سنه اثنتين وعشرين,222,217,takrib_esas_alindi (fark=5),217,217,kapandi_nusha_uyumlu
+6693,3814,ومات سنه ثلاث وخمسين في طريق مكه فجاه وقيل بعد ذلك,58,53,takrib_esas_alindi (fark=5),53,53,kapandi_nusha_uyumlu
+2005,4281,مات سنه اثنتين وقيل اربع وقيل خمس وقيل ست وثلاثين,136,132,takrib_esas_alindi (fark=4),132,132,kapandi_nusha_uyumlu
+2011,2436,مات سنه اثنتين وقيل ست وثمانين وله ثمان وخمسون سنه,186,182,takrib_esas_alindi (fark=4),182,182,kapandi_nusha_uyumlu
+2039,3151,مات سنه ثمان وخمسين وقيل سنه اثنتين وستين,262,258,takrib_esas_alindi (fark=4),258,258,kapandi_nusha_uyumlu
+2068,867,ومات بها بعد سنه سبعين,74,70,takrib_esas_alindi (fark=4),70,70,kapandi_nusha_uyumlu
+3728,8563,وماتت سنه خمس واربعين,41,45,takrib_esas_alindi (fark=4),45,45,kapandi_nusha_uyumlu
+3736,1766,مات سنه ثلاث عشره وقيل سنه سبع عشره,217,213,takrib_esas_alindi (fark=4),213,213,kapandi_nusha_uyumlu
+3737,5341,مات سنه سبع وثمانين وقيل سنه احدي وتسعين,191,187,takrib_esas_alindi (fark=4),187,187,kapandi_nusha_uyumlu
+6264,531,مات سنه ثنتين واربعين وقيل سنه ست واربعين,146,142,takrib_esas_alindi (fark=4),142,142,kapandi_nusha_uyumlu
+6594,779,مات بالشام سنه سبع عشره او ثماني عشره وقيل سنه عشرين وله بضع وستون سنه,21,17,takrib_esas_alindi (fark=4),17,17,kapandi_nusha_uyumlu
+6598,3544,مات سنه سبع وسبعين,73,77,takrib_esas_alindi (fark=4),77,77,kapandi_nusha_uyumlu
+1940,2170,مات سنه سبع او ثمان وتسعين وقيل مائه او بعد ذلك ولم يثبت انه جاوز المائه,100,97,takrib_esas_alindi (fark=3),97,97,kapandi_nusha_uyumlu
+1944,1071,مات سنه اثنتين وقيل خمس وعشرين ومائه,125,122,takrib_esas_alindi (fark=3),122,122,kapandi_nusha_uyumlu
+1957,1177,مات سنه ثلاث او ست وعشرين,226,223,takrib_esas_alindi (fark=3),223,223,kapandi_nusha_uyumlu
+1959,774,مات سنه ثلاث وقيل ست وعشرين,226,223,takrib_esas_alindi (fark=3),223,223,kapandi_nusha_uyumlu
+1963,5251,مات سنه خمس او ثمان ومائتين,208,205,takrib_esas_alindi (fark=3),205,205,kapandi_nusha_uyumlu
+2009,6372,مات سنه ست او سبع او تسع واربعين,149,146,takrib_esas_alindi (fark=3),146,146,kapandi_nusha_uyumlu
+2020,2918,مات سنه ثلاث او ست وعشرين,226,223,takrib_esas_alindi (fark=3),223,223,kapandi_nusha_uyumlu
+2049,1558,مات سنه ثمان واربعين وقيل سنه احدي وخمسين,251,248,takrib_esas_alindi (fark=3),248,248,kapandi_nusha_uyumlu
+2058,6481,مات سنه احدي او اثنتين او ثلاث او اربع ومائه وله ثلاث وثمانون,104,101,takrib_esas_alindi (fark=3),101,101,kapandi_nusha_uyumlu
+2077,7490,مات سنه ست وقيل تسع ومائه وقيل قبل ذلك,109,106,takrib_esas_alindi (fark=3),106,106,kapandi_nusha_uyumlu
+2079,1953,مات سنه تسعين وقيل ثلاث وتسعين وقيل بعد ذلك,93,90,takrib_esas_alindi (fark=3),90,90,kapandi_nusha_uyumlu
+3744,8433,مات سنه ثمان وستين وهو بن خمس وثمانين علي الصحيح,65,68,takrib_esas_alindi (fark=3),68,68,kapandi_nusha_uyumlu
+3772,2658,مات سنه ثمان وثمانين وقيل بعدها وقد جاز المائه,91,88,takrib_esas_alindi (fark=3),88,88,kapandi_nusha_uyumlu
+4453,1081,مات سنه ست وقيل تسع وسبعين,79,76,takrib_esas_alindi (fark=3),76,76,kapandi_nusha_uyumlu
+5445,1686,مات سنه اثنتي عشره وقيل خمس عشره,215,212,takrib_esas_alindi (fark=3),212,212,kapandi_nusha_uyumlu
+6586,63,مات سنه سبع وعشرين وهو بن اربع وتسعين سنه,224,227,takrib_esas_alindi (fark=3),227,227,kapandi_nusha_uyumlu
+6637,1337,مات سنه خمس او ثمان واربعين,248,245,takrib_esas_alindi (fark=3),245,245,kapandi_nusha_uyumlu
+7441,8021,مات سنه سبع وعشرين وقيل سنه ثلاثين,130,127,takrib_esas_alindi (fark=3),127,127,kapandi_nusha_uyumlu
+1462,3744,مات سنه اثنتي عشره,110,112,takrib_esas_alindi (fark=2),112,112,kapandi_nusha_uyumlu
+1497,2451,مات في رجب سنه ثمان وتسعين وله احدي وتسعون سنه,196,198,takrib_esas_alindi (fark=2),198,198,kapandi_nusha_uyumlu
+1511,6605,مات سنه ثلاث او خمس وخمسين,155,153,takrib_esas_alindi (fark=2),153,153,kapandi_nusha_uyumlu
+1522,6944,مات سنه خمس او سبع وسبعين,177,175,takrib_esas_alindi (fark=2),175,175,kapandi_nusha_uyumlu
+1536,5224,مات سنه اثنتي عشره,210,212,takrib_esas_alindi (fark=2),212,212,kapandi_nusha_uyumlu
+1616,5074,مات سنه سبع عشره او تسع عشره,219,217,takrib_esas_alindi (fark=2),217,217,kapandi_nusha_uyumlu
+1791,5489,مات سنه ست ومائه علي الصحيح,108,106,takrib_esas_alindi (fark=2),106,106,kapandi_nusha_uyumlu
+1795,2830,مات سنه اثنتي عشره,110,112,takrib_esas_alindi (fark=2),112,112,kapandi_nusha_uyumlu
+1800,2022,مات سنه سبع او ثمان او تسع واربعين,149,147,takrib_esas_alindi (fark=2),147,147,kapandi_nusha_uyumlu
+1801,3034,مات سنه اثنتي عشره او بعدها,110,112,takrib_esas_alindi (fark=2),112,112,kapandi_nusha_uyumlu
+1802,1919,مات سنه احدي او ثلاث وعشرين,123,121,takrib_esas_alindi (fark=2),121,121,kapandi_nusha_uyumlu
+1814,1962,مات سنه خمس او سبع ومائتين,207,205,takrib_esas_alindi (fark=2),205,205,kapandi_nusha_uyumlu
+1816,2051,مات سنه اثنتين او ثلاث او اربع وسبعين وكان مولده سنه مائه,174,172,takrib_esas_alindi (fark=2),172,172,kapandi_nusha_uyumlu
+1834,2184,مات سنه احدي او ثلاث وخمسين,153,151,takrib_esas_alindi (fark=2),151,151,kapandi_nusha_uyumlu
+1839,684,مات سنه ثلاث او خمس وخمسين,255,253,takrib_esas_alindi (fark=2),253,253,kapandi_nusha_uyumlu
+1853,1336,مات سنه ست او ثمان واربعين,248,246,takrib_esas_alindi (fark=2),246,246,kapandi_nusha_uyumlu
+1854,4791,مات سنه ثلاث وقيل خمس وثلاثين,235,233,takrib_esas_alindi (fark=2),233,233,kapandi_nusha_uyumlu
+1858,8588,ماتت سنه اثنتين او اربع وقيل سنه تسع واربعين وقيل وخمسين,44,42,takrib_esas_alindi (fark=2),42,42,kapandi_nusha_uyumlu
+1862,3000,مات سنه اثنتين او ثلاث وثمانين,84,82,takrib_esas_alindi (fark=2),82,82,kapandi_nusha_uyumlu
+1866,1920,مات سنه اثنتي عشره,110,112,takrib_esas_alindi (fark=2),112,112,kapandi_nusha_uyumlu
+1898,5576,مات سنه ستين تقريبا وقيل بعد ذلك,58,60,takrib_esas_alindi (fark=2),60,60,kapandi_nusha_uyumlu
+1899,2574,قتل بعين الورده سنه خمس وستين,67,65,takrib_esas_alindi (fark=2),65,65,kapandi_nusha_uyumlu
+1900,2116,مات سنه ست او ثمان وستين,68,66,takrib_esas_alindi (fark=2),66,66,kapandi_nusha_uyumlu
+1905,4604,مات سنه خمس او سبع ومائه وقد جاز الثمانين,107,105,takrib_esas_alindi (fark=2),105,105,kapandi_nusha_uyumlu
+1906,2413,مات سنه اثنتي عشره او بعدها بسنه,110,112,takrib_esas_alindi (fark=2),112,112,kapandi_nusha_uyumlu
+1911,5105,مات سنه ثلاث ومائه ويقال سنه اثنتين,105,103,takrib_esas_alindi (fark=2),103,103,kapandi_nusha_uyumlu
+1913,2977,مات سنه اثنتي عشره او بعدها,210,212,takrib_esas_alindi (fark=2),212,212,kapandi_nusha_uyumlu
+1917,2733,مات سنه اربع او خمس او ست ومائتين,206,204,takrib_esas_alindi (fark=2),204,204,kapandi_nusha_uyumlu
+1932,206,مات سنه خمس وقيل ست وتسعين,97,95,takrib_esas_alindi (fark=2),95,95,kapandi_nusha_uyumlu
+1948,6843,مات سنه ست او ثمان وثمانين,188,186,takrib_esas_alindi (fark=2),186,186,kapandi_nusha_uyumlu
+1951,1518,مات سنه ست او ثمان وخمسين وكان مولده سنه ثمانين,158,156,takrib_esas_alindi (fark=2),156,156,kapandi_nusha_uyumlu
+2094,8426,مات سنه سبع وقيل سنه ثمان وقيل تسع وخمسين وهو بن ثمان وسبعين سنه,59,57,takrib_esas_alindi (fark=2),57,57,kapandi_nusha_uyumlu
+2213,5666,مات سنه اثنتي عشره من الهجره,10,12,takrib_esas_alindi (fark=2),12,12,kapandi_nusha_uyumlu
+3750,1652,مات سنه اثنتي عشره,210,212,takrib_esas_alindi (fark=2),212,212,kapandi_nusha_uyumlu
+3751,6209,مات سنه اربع وقيل ست ومائتين وله نحو من تسعين سنه,206,204,takrib_esas_alindi (fark=2),204,204,kapandi_nusha_uyumlu
+4126,1267,مات سنه ثنتين واربعين,140,142,takrib_esas_alindi (fark=2),142,142,kapandi_nusha_uyumlu
+5740,1888,مات سنه احدي وقيل ثلاث وستين,63,61,takrib_esas_alindi (fark=2),61,61,kapandi_nusha_uyumlu
+5749,2008,مات سنه احدي او اثنتين او ثلاث وثمانين وهو بن مائه وسبع وعشرين,83,81,takrib_esas_alindi (fark=2),81,81,kapandi_nusha_uyumlu
+7179,3542,مات سنه خمسين وقيل بعدها,52,50,takrib_esas_alindi (fark=2),50,50,kapandi_nusha_uyumlu
+7838,2335,مات سنه اثنتي عشره,210,212,takrib_esas_alindi (fark=2),212,212,kapandi_nusha_uyumlu
+7865,7086,مات سنه سبع عشره ومائه او بعد ذلك,119,117,takrib_esas_alindi (fark=2),117,117,kapandi_nusha_uyumlu
+1444,1156,استشهد باحد ومات حذيفه في اول خلافه علي سنه ست وثلاثين,37,36,takrib_esas_alindi (fark=1),36,36,kapandi_nusha_uyumlu
+1447,7721,مات بها سنه تسع عشره بالطاعون,18,19,takrib_esas_alindi (fark=1),19,19,kapandi_nusha_uyumlu
+1449,903,مات سنه ثمان او تسع وخمسين,59,58,takrib_esas_alindi (fark=1),58,58,kapandi_nusha_uyumlu
+1452,7953,مات سنه احدي واربعين وقيل بعدها,42,41,takrib_esas_alindi (fark=1),41,41,kapandi_nusha_uyumlu
+1456,1456,ومات بمرو سنه خمسين وقيل قبلها,51,50,takrib_esas_alindi (fark=1),50,50,kapandi_nusha_uyumlu
+1465,2365,مات سنه ست وقيل سبع وخمسين,157,156,takrib_esas_alindi (fark=1),156,156,kapandi_nusha_uyumlu
+1486,4934,مات سنه خمس او ست واربعين,146,145,takrib_esas_alindi (fark=1),145,145,kapandi_nusha_uyumlu
+1489,778,مات سنه اثنتين وقيل ثلاث وتسعين,93,92,takrib_esas_alindi (fark=1),92,92,kapandi_nusha_uyumlu
+1505,1137,مات سنه ست عشره او سبع عشره,217,216,takrib_esas_alindi (fark=1),216,216,kapandi_nusha_uyumlu
+1521,6348,مات سنه سبع او ثمان وستين,168,167,takrib_esas_alindi (fark=1),167,167,kapandi_nusha_uyumlu
+1525,3282,مات سنه ست او خمس ومائتين,205,206,takrib_esas_alindi (fark=1),206,206,kapandi_nusha_uyumlu
+1528,2881,مات سنه ست او سبع او خمس وثمانين,185,186,takrib_esas_alindi (fark=1),186,186,kapandi_nusha_uyumlu
+1530,2276,مات سنه ثمان او تسع وستين,169,168,takrib_esas_alindi (fark=1),168,168,kapandi_nusha_uyumlu
+1534,1139,مات سنه ثلاث عشره او اربع عشره,214,213,takrib_esas_alindi (fark=1),213,213,kapandi_nusha_uyumlu
+1535,1717,مات سنه ثمان وقيل سبع ومائتين,207,208,takrib_esas_alindi (fark=1),208,208,kapandi_nusha_uyumlu
+1543,1247,مات سنه ست عشره او سبع عشره,217,216,takrib_esas_alindi (fark=1),216,216,kapandi_nusha_uyumlu
+1559,1241,مات سنه عشرين او احدي وعشرين,221,220,takrib_esas_alindi (fark=1),220,220,kapandi_nusha_uyumlu
+1587,1175,مات سنه ثلاث او اربع واربعين وكان مولده سنه ستين,244,243,takrib_esas_alindi (fark=1),243,243,kapandi_nusha_uyumlu
+1622,5799,مات سنه ثلاث او اربع واربعين,244,243,takrib_esas_alindi (fark=1),243,243,kapandi_nusha_uyumlu
+1787,2976,قتل في وقعه مرج راهط سنه اربع وستين,65,64,takrib_esas_alindi (fark=1),64,64,kapandi_nusha_uyumlu
+1788,5521,مات سنه ثلاث وعشرين علي الصحيح,22,23,takrib_esas_alindi (fark=1),23,23,kapandi_nusha_uyumlu
+1789,3552,مات سنه سبع او ثمان وتسعين,98,97,takrib_esas_alindi (fark=1),97,97,kapandi_nusha_uyumlu
+1790,4482,مات سنه اثنتين واربعين وقيل استشهد باجنادين وابطل ذلك العسكري,41,42,takrib_esas_alindi (fark=1),42,42,kapandi_nusha_uyumlu
+1792,6890,مات سنه ثمان او تسع ومائه,109,108,takrib_esas_alindi (fark=1),108,108,kapandi_nusha_uyumlu
+1793,6158,مات سنه اربع او خمس وعشرين,125,124,takrib_esas_alindi (fark=1),124,124,kapandi_nusha_uyumlu
+1794,1609,مات سنه مائه وقيل قبلها,99,100,takrib_esas_alindi (fark=1),100,100,kapandi_nusha_uyumlu
+1798,5215,مات سنه ست او سبع واربعين وله ست وثمانون,147,146,takrib_esas_alindi (fark=1),146,146,kapandi_nusha_uyumlu
+1799,7289,مات سنه سبع او ثمان واربعين,148,147,takrib_esas_alindi (fark=1),147,147,kapandi_nusha_uyumlu
+1804,946,مات سنه خمس او ست وتسعين,96,95,takrib_esas_alindi (fark=1),95,95,kapandi_nusha_uyumlu
+1805,6904,مات سنه سبع او ثمان وثلاثين,138,137,takrib_esas_alindi (fark=1),137,137,kapandi_nusha_uyumlu
+1807,308,مات سنه ثمان وقيل تسع وعشرين,129,128,takrib_esas_alindi (fark=1),128,128,kapandi_nusha_uyumlu
+1809,994,مات سنه ست او سبع وثمانين,187,186,takrib_esas_alindi (fark=1),186,186,kapandi_nusha_uyumlu
+1810,4119,مات سنه ست او سبع وثمانين,187,186,takrib_esas_alindi (fark=1),186,186,kapandi_nusha_uyumlu
+1811,687,مات سنه خمس او ست وتسعين وله ثلاث وستون,196,195,takrib_esas_alindi (fark=1),195,195,kapandi_nusha_uyumlu
+1812,1798,مات سنه اربع او خمس وسبعين وكان مولده سنه مائه,175,174,takrib_esas_alindi (fark=1),174,174,kapandi_nusha_uyumlu
+1813,4163,مات سنه اربع او خمس ومائتين,205,204,takrib_esas_alindi (fark=1),204,204,kapandi_nusha_uyumlu
+1815,7319,مات سنه اربع او خمس وستين,165,164,takrib_esas_alindi (fark=1),164,164,kapandi_nusha_uyumlu
+1817,4448,مات سنه اربع او خمس وتسعين,195,194,takrib_esas_alindi (fark=1),194,194,kapandi_nusha_uyumlu
+1818,7516,مات سنه ثمان او تسع ومائتين,209,208,takrib_esas_alindi (fark=1),208,208,kapandi_nusha_uyumlu
+1819,7985,مات سنه اربع وتسعين وقيل قبل ذلك بسنه او سنتين وقد قارب المائه وروايته في مقدمه مسلم,193,194,takrib_esas_alindi (fark=1),194,194,kapandi_nusha_uyumlu
+1820,751,مات سنه ثلاث او اربع وسبعين وله نيف وسبعون,174,173,takrib_esas_alindi (fark=1),173,173,kapandi_nusha_uyumlu
+1821,1288,مات سنه تسع او عشر ومائتين,210,209,takrib_esas_alindi (fark=1),209,209,kapandi_nusha_uyumlu
+1822,3790,مات سنه احدي او اثنتين وسبعين,172,171,takrib_esas_alindi (fark=1),171,171,kapandi_nusha_uyumlu
+1823,4199,مات سنه اربع او خمس ومائتين,205,204,takrib_esas_alindi (fark=1),204,204,kapandi_nusha_uyumlu
+1824,7919,مات سنه تسع وخمسين علي الصحيح وقيل سنه ستين,160,159,takrib_esas_alindi (fark=1),159,159,kapandi_nusha_uyumlu
+1825,2787,مات سنه سبع او ثمان وسبعين,178,177,takrib_esas_alindi (fark=1),177,177,kapandi_nusha_uyumlu
+1826,2834,مات سنه ست او خمس وثلاثين وله بضع وتسعون سنه,235,236,takrib_esas_alindi (fark=1),236,236,kapandi_nusha_uyumlu
+1827,3387,مات سنه ست او سبع وخمسين,157,156,takrib_esas_alindi (fark=1),156,156,kapandi_nusha_uyumlu
+1828,473,مات سنه احدي او اثنتين وثمانين وله بضع وسبعون سنه,182,181,takrib_esas_alindi (fark=1),181,181,kapandi_nusha_uyumlu
+1829,3406,مات سنه خمسين او احدي وخمسين,151,150,takrib_esas_alindi (fark=1),150,150,kapandi_nusha_uyumlu
+1830,1974,مات سنه ثلاث او اربع ومائتين,204,203,takrib_esas_alindi (fark=1),203,203,kapandi_nusha_uyumlu
+1831,2323,مات سنه اربع او خمس ومائتين,205,204,takrib_esas_alindi (fark=1),204,204,kapandi_nusha_uyumlu
+1832,4874,مات سنه ست او سبع ومائتين,207,206,takrib_esas_alindi (fark=1),206,206,kapandi_nusha_uyumlu
+1833,1076,مات سنه احدي او اثنتين وسبعين وله ستون سنه,172,171,takrib_esas_alindi (fark=1),171,171,kapandi_nusha_uyumlu
+1835,1359,مات سنه اثنتين او ثلاث ومائتين,203,202,takrib_esas_alindi (fark=1),202,202,kapandi_nusha_uyumlu
+1836,2713,مات سنه سبع او ثمان وتسعين,198,197,takrib_esas_alindi (fark=1),197,197,kapandi_nusha_uyumlu
+1837,3085,مات سنه احدي او اثنتين ومائتين,202,201,takrib_esas_alindi (fark=1),201,201,kapandi_nusha_uyumlu
+1838,5488,مات سنه ثمان او تسع وخمسين ومائه,159,158,takrib_esas_alindi (fark=1),158,158,kapandi_nusha_uyumlu
+1840,2651,مات سنه سبع او ثمان وعشرين,228,227,takrib_esas_alindi (fark=1),227,227,kapandi_nusha_uyumlu
+1841,3730,مات سنه ست او سبع وثلاثين,237,236,takrib_esas_alindi (fark=1),236,236,kapandi_nusha_uyumlu
+1842,5897,مات سنه ثلاث عشره وقيل اربع عشره,214,213,takrib_esas_alindi (fark=1),213,213,kapandi_nusha_uyumlu
+1843,7564,مات سنه سبع او ثمان وثلاثين,238,237,takrib_esas_alindi (fark=1),237,237,kapandi_nusha_uyumlu
+1844,2590,مات سنه ست او سبع واربعين,247,246,takrib_esas_alindi (fark=1),246,246,kapandi_nusha_uyumlu
+1845,2694,مات سنه اربع او ثلاث ومائتين افحش بن حبان القول فيه ولم يات بدليل,203,204,takrib_esas_alindi (fark=1),204,204,kapandi_nusha_uyumlu
+1846,1319,مات سنه عشر او احدي عشره,211,210,takrib_esas_alindi (fark=1),210,210,kapandi_nusha_uyumlu
+1847,2414,مات سنه ثلاث او اربع واربعين,244,243,takrib_esas_alindi (fark=1),243,243,kapandi_nusha_uyumlu
+1848,5925,مات سنه خمس او ست واربعين وقد جاز المائه,246,245,takrib_esas_alindi (fark=1),245,245,kapandi_nusha_uyumlu
+1849,3172,مات سنه سبع او ثمان وستين,268,267,takrib_esas_alindi (fark=1),267,267,kapandi_nusha_uyumlu
+1850,5323,مات سنه اربع او خمس واربعين,245,244,takrib_esas_alindi (fark=1),244,244,kapandi_nusha_uyumlu
+1851,2934,مات سنه ثمان او سبع او تسع وثلاثين وله سبعون سنه,239,238,takrib_esas_alindi (fark=1),238,238,kapandi_nusha_uyumlu
+1852,256,مات سنه اربع وقيل خمس وعشرين,225,224,takrib_esas_alindi (fark=1),224,224,kapandi_nusha_uyumlu
+1855,7507,مات في اخر سنه اثنتين او ثلاث واربعين وله ثلاث وثمانون سنه,243,242,takrib_esas_alindi (fark=1),242,242,kapandi_nusha_uyumlu
+1859,5150,مات سنه اثنتين وخمسين بالبصره,53,52,takrib_esas_alindi (fark=1),52,52,kapandi_nusha_uyumlu
+1863,4561,مات سنه اربع وتسعين علي الصحيح ومولده في اوائل خلافه عثمان,93,94,takrib_esas_alindi (fark=1),94,94,kapandi_nusha_uyumlu
+1867,7302,مات سنه خمس او ست واربعين وله سبع وثمانون سنه,146,145,takrib_esas_alindi (fark=1),145,145,kapandi_nusha_uyumlu
+1874,2892,مات سنه خمس او ست وعشرين وقد اخطا من زعم ان البخاري اخرج له,126,125,takrib_esas_alindi (fark=1),125,125,kapandi_nusha_uyumlu
+1876,7190,مات سنه احدي او اثنتين وعشرين ووهم من عده في الصحابه,122,121,takrib_esas_alindi (fark=1),121,121,kapandi_nusha_uyumlu
+1880,1430,مات سنه اربع او خمس وتسعين وقد قارب الثمانين,195,194,takrib_esas_alindi (fark=1),194,194,kapandi_nusha_uyumlu
+1890,5909,مات سنه اربع او خمس واربعين,245,244,takrib_esas_alindi (fark=1),244,244,kapandi_nusha_uyumlu
+1891,7815,مات سنه اربعين او احدي واربعين,241,240,takrib_esas_alindi (fark=1),240,240,kapandi_nusha_uyumlu
+1897,2905,ومات سنه اثنتين وثلاثين وقيل بعدها,31,32,takrib_esas_alindi (fark=1),32,32,kapandi_nusha_uyumlu
+1901,2630,مات بالبصره سنه ثمان وخمسين,59,58,takrib_esas_alindi (fark=1),58,58,kapandi_nusha_uyumlu
+1903,3118,مات في ولايه عبيد الله بن زياد سنه احدي وستين,60,61,takrib_esas_alindi (fark=1),61,61,kapandi_nusha_uyumlu
+1907,930,مات سنه خمس وقيل ست وعشرين,126,125,takrib_esas_alindi (fark=1),125,125,kapandi_nusha_uyumlu
+1915,5787,مات سنه ثلاث او اربع وتسعين,194,193,takrib_esas_alindi (fark=1),193,193,kapandi_nusha_uyumlu
+1916,6226,مات سنه ثلاث او اربع وعشرين,224,223,takrib_esas_alindi (fark=1),223,223,kapandi_nusha_uyumlu
+1920,6883,ومات سنه سبع او ثمان وستين,168,167,takrib_esas_alindi (fark=1),167,167,kapandi_nusha_uyumlu
+1928,3490,مات سنه ثلاث وسبعين في اخرها او اول التي تليها,74,73,takrib_esas_alindi (fark=1),73,73,kapandi_nusha_uyumlu
+1929,565,مات سنه اثنتين وقيل ثلاث وتسعين وقد جاوز المائه,93,92,takrib_esas_alindi (fark=1),92,92,kapandi_nusha_uyumlu
+1930,5764,وقتل سنه ثمان وثلاثين وكان علي يثني عليه,37,38,takrib_esas_alindi (fark=1),38,38,kapandi_nusha_uyumlu
+1931,6978,مات سنه ثلاث ومائه علي الصحيح,104,103,takrib_esas_alindi (fark=1),103,103,kapandi_nusha_uyumlu
+1933,6517,مات سنه ست وتسعين وقيل سنه سبع وله تسع وتسعون سنه,97,96,takrib_esas_alindi (fark=1),96,96,kapandi_nusha_uyumlu
+1934,3262,مات بها من الصحابه سنه خمس او ست او سبع او ثمان وثمانين والثاني اصح,86,85,takrib_esas_alindi (fark=1),85,85,kapandi_nusha_uyumlu
+1947,3543,ومات سنه ست وسبعين,77,76,takrib_esas_alindi (fark=1),76,76,kapandi_nusha_uyumlu
+1949,7548,مات سنه ثلاث او اربع وثمانين ومائه وله ثلاث وستون سنه,184,183,takrib_esas_alindi (fark=1),183,183,kapandi_nusha_uyumlu
+1952,4032,مات سنه احدي عشره وقيل سنه ست عشره,212,211,takrib_esas_alindi (fark=1),211,211,kapandi_nusha_uyumlu
+1958,683,مات سنه سبع او ثمان وثلاثين,238,237,takrib_esas_alindi (fark=1),237,237,kapandi_nusha_uyumlu
+1988,1260,مات شهيدا بالسم سنه تسع واربعين وهو بن سبع واربعين وقيل بل مات سنه خمسين وقيل بعدها,50,49,takrib_esas_alindi (fark=1),49,49,kapandi_nusha_uyumlu
+1993,7209,مات سنه ثلاث او اربع وثمانين,184,183,takrib_esas_alindi (fark=1),183,183,kapandi_nusha_uyumlu
+1994,5793,مات سنه خمس او ست وثلاثين,236,235,takrib_esas_alindi (fark=1),235,235,kapandi_nusha_uyumlu
+2078,1879,مات سنه مائه وقيل غير ذلك,101,100,takrib_esas_alindi (fark=1),100,100,kapandi_nusha_uyumlu
+2083,235,مات سنه سبع او ثمان وثلاثين,238,237,takrib_esas_alindi (fark=1),237,237,kapandi_nusha_uyumlu
+2118,8341,مات بمكه سنه تسع وخمسين وقيل تاخر بعد ذلك ايضا,58,59,takrib_esas_alindi (fark=1),59,59,kapandi_nusha_uyumlu
+3742,7952,مات سنه اربع ومائه وقيل غير ذلك جاز الثمانين,103,104,takrib_esas_alindi (fark=1),104,104,kapandi_nusha_uyumlu
+3743,5742,مات سنه سبع وستين,66,67,takrib_esas_alindi (fark=1),67,67,kapandi_nusha_uyumlu
+3746,2411,مات سنه خمس او ست وسبعين,76,75,takrib_esas_alindi (fark=1),75,75,kapandi_nusha_uyumlu
+3747,509,مات سنه اربع او خمس وسبعين,75,74,takrib_esas_alindi (fark=1),74,74,kapandi_nusha_uyumlu
+3748,2233,مات سنه خمس او ست وتسعين وهو بن عشرين ومائه سنه,96,95,takrib_esas_alindi (fark=1),95,95,kapandi_nusha_uyumlu
+3752,5830,مات سنه ثمان او تسع واربعين,249,248,takrib_esas_alindi (fark=1),248,248,kapandi_nusha_uyumlu
+3753,6202,مات سنه اثنتين او ثلاث وسبعين,273,272,takrib_esas_alindi (fark=1),272,272,kapandi_nusha_uyumlu
+5471,2024,مات سنه احدي عشره او اثنتي عشره ومائتين,212,211,takrib_esas_alindi (fark=1),211,211,kapandi_nusha_uyumlu
+5823,7414,مات في اخر سنه ست واول سنه سبع وتسعين وله سبعون سنه,197,196,takrib_esas_alindi (fark=1),196,196,kapandi_nusha_uyumlu
+5874,1633,مات غازيا الروم سنه خمسين وقيل بعدها,49,50,takrib_esas_alindi (fark=1),50,50,kapandi_nusha_uyumlu
+7635,7407,مات سنه خمس او ست وسبعين,176,175,takrib_esas_alindi (fark=1),175,175,kapandi_nusha_uyumlu
+7657,2096,مات سنه تسع عشره او عشرين,120,119,takrib_esas_alindi (fark=1),119,119,kapandi_nusha_uyumlu
+7663,7456,مات اخر سنه اربع او اول سنه خمس وتسعين,195,194,takrib_esas_alindi (fark=1),194,194,kapandi_nusha_uyumlu
+7828,6601,مات سنه اثنتين ويقال سنه ثلاث وستين,63,62,takrib_esas_alindi (fark=1),62,62,kapandi_nusha_uyumlu
+7848,6296,مات سنه خمس وعشرين وقيل قبل ذلك بسنه او سنتين,124,125,takrib_esas_alindi (fark=1),125,125,kapandi_nusha_uyumlu
+7868,805,مات سنه اربع او خمس واربعين وله ست وسبعون سنه,245,244,takrib_esas_alindi (fark=1),,244,acik_yuzyil_kaggle_tabakasindan
+7869,7892,مات في المحنه ببغداد سنه احدي او اثنتين وثلاثين,232,231,takrib_esas_alindi (fark=1),,231,acik_yuzyil_kaggle_tabakasindan
+7960,1600,مات سنه ثمان وقيل تسع وخمسين,159,158,takrib_esas_alindi (fark=1),158,158,kapandi_nusha_uyumlu
+8332,2097,مات النبي صلي الله عليه وسلم مات سنه احدي واربعين,40,41,takrib_esas_alindi (fark=1),41,41,kapandi_nusha_uyumlu

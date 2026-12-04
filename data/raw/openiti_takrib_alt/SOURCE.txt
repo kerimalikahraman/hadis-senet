@@ -1,0 +1,8 @@
+kaynak_id: openiti_takrib_alt
+Ad: Takrîbü't-Tehzîb — ek nüshalar (yalnızca karşılaştırma için; veri tabanına yüklenmez)
+Kaynak URL: https://github.com/OpenITI/0875AH/tree/ac6118d964fa8b47565fb444e7471967b213dede/data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.TaqribTahdhib
+İndirme tarihi: 2026-12-04
+Sürüm/commit: ac6118d964fa8b47565fb444e7471967b213dede
+Dosyalar: ShamAY0034607-ara1, Shamela0008609-ara1, Shia003326Vols-ara1 (+ .yml)
+Lisans: CC BY-NC-SA 4.0 (OpenITI corpus sürümü 2025.1.9, https://zenodo.org/records/17767721). Ticari olmayan kullanım, atıf, aynı lisansla paylaşım. Alttaki matbu baskıların hakları ayrıca geçerli olabilir.
+Kullanım: etl/takrib_nusha_kontrol.py (Shamela0008609 madde numaralaması JK000121 ile aynı). Shia003326Vols farklı numaralı (ör. 7456 → 7483) ve dipnot metinlerini içermiyor.

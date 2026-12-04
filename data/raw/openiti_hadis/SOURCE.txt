@@ -1,0 +1,23 @@
+kaynak_id: openiti_hadis
+Ad: Kütüb-i Tis'a dışı hadis kitapları (OpenITI mARkdown)
+Kaynak URL: https://github.com/OpenITI/<depo>/tree/<commit>/data/<yazar>/<yazar.kitap>/<dosya>  (depo ve commit: commits.txt)
+İndirme tarihi: 2026-12-04
+Sürüm/commit: commits.txt (OpenITI 0225AH, 0250AH, 0300AH, 0325AH, 0375AH, 0400AH, 0425AH, 0475AH, 0750AH; master, 2026-12-04)
+Lisans: CC BY-NC-SA 4.0 (OpenITI corpus sürüm lisansı, https://zenodo.org/records/17767721). Ticari olmayan kullanım, atıf, aynı lisansla paylaşım. Alttaki matbu baskıların hakları ayrıca geçerli olabilir.
+Dosyalar (kitap kodu -> dosya):
+  tayalisi        0204AbuDawudTayalisi.Musnad.JK000470-ara1
+  abdurrezzak     0211CabdRazzaqSancani.Musannaf.JK000785-ara1.completed
+  humeydi         0219IbnZubayrHumaydi.Musnad.JK000473-ara1
+  ibnebiseybe     0235IbnAbiShayba.Musannaf.JK000786-ara1.completed
+  bezzar          0292AbuBakrBazzar.BahrZakhkhar.JK000783-ara1
+  nesai_kubra     0303Nasai.SunanKubra.JK000475-ara1.mARkdown
+  ebuyala         0307AbuYaclaMawsili.Musnad.JK000485-ara1
+  ibnhuzeyme      0311IbnKhuzaymaNaysaburi.Sahih.JK000132-ara1
+  ibnhibban       0739CalaDinIbnBalban.Ihsan.Sham19Y0001729-ara1  (İbn Balbân, el-İhsân fî takrîbi Sahîhi İbn Hibbân)
+  taberani_kebir  0360Tabarani.MucjamKabir.JK000474-ara1
+  taberani_evsat  0360Tabarani.MucjamAwsat.JK000883-ara1
+  taberani_sagir  0360Tabarani.MucjamSaghir.JK000476-ara1
+  darekutni       0385Daraqutni.Sunan.JK000477-ara1.completed
+  hakim           0405HakimNaysaburi.Mustadrak.JK000467-ara1
+  beyhaki         0458Bayhaqi.SunanKubra.JK000484-ara1
+Not: Metinler harekesizdir. Rivayet sınırı kitaptaki hadis numarasından çıkarılır (etl/hadith_openiti.py). Dârekutnî bâb bazında, Taberânî el-Kebîr'in bazı ciltleri kendi içinde numaralı; bu kitaplarda no "<bölüm>:<no>" biçimindedir.

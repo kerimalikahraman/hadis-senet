@@ -1,0 +1,23 @@
+kaynak_id: open_hadith
+ad: Open Hadith Data (Sahîh-i Buhârî ve Sahîh-i Müslim)
+url: https://github.com/mhashim6/Open-Hadith-Data
+indirme_tarihi: 2026-12-03
+surum_commit: 1515f6cba21efed20d8916bf55acef1dffa0d2d5 (master, 2022-07-30T12:35:57Z)
+lisans: ODbL 1.0 (http://opendatacommons.org/licenses/odbl/1.0/) / DbCL 1.0 (http://opendatacommons.org/licenses/dbcl/1.0/)
+dosyalar:
+  - sahih_al-bukhari_ahadith.utf8.csv
+  - sahih_al-bukhari_ahadith_mushakkala_mufassala.utf8.csv
+  - sahih_muslim_ahadith.utf8.csv
+  - sahih_muslim_ahadith_mushakkala_mufassala.utf8.csv
+  - LICENSE
+not: Yalnızca Sahîh-i Buhârî ve Sahîh-i Müslim (harekeli+tafsîlli ve harekesiz sürümler) indirildi.
+ek_indirme (2026-12-04, aynı commit 1515f6cb):
+  - sunan_abu-dawud_ahadith[_mushakkala_mufassala].utf8.csv   (4.590 rivayet)
+  - sunan_al-tirmidhi_ahadith[_mushakkala_mufassala].utf8.csv (3.891)
+  - sunan_al-nasai_ahadith[_mushakkala_mufassala].utf8.csv    (5.662)
+  - sunan_ibn-maja_ahadith[_mushakkala_mufassala].utf8.csv    (4.332)
+  numaralama el-Âlemiyye (Sahr); 2. sütun harekeli metin, 3. sütun şerh (yüklenmez)
+ek_indirme (2026-12-04, tur 6, aynı commit 1515f6cb):
+  - maliks_muwataa_ahadith[_mushakkala_mufassala].utf8.csv     (1.594; Yahyâ b. Yahyâ rivayeti)
+  - musnad_ahmad_ibn-hanbal_ahadith[_mushakkala].utf8.csv      (26.363; mufassala sürümü yok)
+  - sunan_al-darimi_ahadith[_mushakkala_mufassala].utf8.csv    (3.367)

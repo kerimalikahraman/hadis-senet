@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hadis-senet.local/eval/schemas/tool_call_log.schema.json",
+  "title": "MCP Araç Çağrı Kaydı (JSONL satırı)",
+  "description": "eval/hallucination_check.py girdisi olan araç çağrı kaydı JSONL biçimi. Her satır tek bir MCP araç çağrısını ve JSON çıktısını taşır.",
+  "type": "object",
+  "required": ["arac", "girdi", "cikti"],
+  "properties": {
+    "sira": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Oturum içindeki çağrı sıra numarası (isteğe bağlı)"
+    },
+    "zaman": {
+      "type": ["string", "null"],
+      "description": "ISO 8601 zaman damgası (isteğe bağlı)"
+    },
+    "arac": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Çağrılan MCP aracının adı (ör. 'parse_isnad', 'resolve_narrator', 'get_narrator')"
+    },
+    "girdi": {
+      "type": "object",
+      "description": "Araca verilen parametreler"
+    },
+    "cikti": {
+      "type": ["object", "array"],
+      "description": "Aracın döndürdüğü JSON-serileştirilebilir sonuç"
+    }
+  },
+  "additionalProperties": false
+}

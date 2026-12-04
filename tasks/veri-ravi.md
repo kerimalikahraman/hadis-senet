@@ -1,0 +1,13 @@
+Sen "veri-ravi" agentısın. Önce `AGENTS.md` ve `PLAN.md`'yi (özellikle "Veri kaynakları", "Veri modeli", "Riskler") oku; kurallara ve dosya sahipliğine uy.
+
+Görev — Faz 0, ravi tarafı:
+1. Ravi listesi: Kaggle "Hadith Narrators" (muslimscholars.info kaynaklı, ~20 bin ravi, hoca/talebe, tarih). Plan "varlığı ve kapsamı indirmeden önce doğrulanacak" diyor: önce doğrula. Kaggle API anahtarı yoksa (`~/.kaggle/kaggle.json`) aynı verinin açık bir kopyasını (GitHub vb.) ara; bulamazsan engeli NOTES'a yaz ve Takrîb'i tek ravi kaynağı yap. `data/raw/<kaynak_id>/` altına indir, SOURCE.txt + SOURCES.md satırı.
+2. Takrîbü't-Tehzîb metni: Şâmile'ye doğrudan erişim zor olabilir. Açık bir dijital metin ara; ilk aday OpenITI korpusu (İbn Hacer, Takrîbü't-Tehzîb, mARkdown biçimi, GitHub). Lisansı SOURCE.txt'ye yaz (belirsizse "yalnızca yerel kullanım").
+3. `etl/takrib_parse.py`: Takrîb maddelerini ayrıştır → tam_ad, künye/nisbe/lakap (çıkarılabildiği kadar), lafz (derece ifadesi), tabaka (ör. "من الرابعة" → 4), vefat (ör. "مات سنة ١٤٤" → 144; Arapça-Hint rakamlarını çevir), madde no, cilt/sayfa varsa. Ayrıştırılamayan maddeleri say ve örnekleri NOTES'a koy.
+4. `hadis_mcp/derece.py`: Takrîb mukaddimesindeki 12 mertebeye göre lafız listelerini genişlet ve `lafz_to_kod()`'u iyileştir (imza sabit). Takrîb'deki tüm farklı lafızların dağılımını çıkar; kod atanamayan lafızları `data/processed/manual_review_derece.csv`'ye yaz. Kural: kod tahmin edemiyorsan None bırak, uydurma.
+5. `etl/narrator_match.py`: Kaggle ravilerini Takrîb kayıtlarıyla eşleştir (normalize_name + rapidfuzz + vefat yılı/tabaka uyumu), ortak `ravi_id` ata. Eşleşmeyenler ve düşük güvenli eşleşmeler → `data/processed/manual_review_ravi.csv` (gerekçe ve aday sütunlarıyla).
+6. `etl/narrator_load.py <hedef_db>`: `init_schema`, sonra `narrator`, `narrator_alias` (tüm isim varyantları: tam ad, künye, nisbe, kısa adlar, Kaggle'daki varyantlar; ad_norm=normalize_name), `grading` (munekkid='ابن حجر', kaynak='takrib', lafz, derece_kodu, cilt/sayfa varsa) ve `teacher_student` (Kaggle hoca/talebe ilişkileri, ravi_id'ye çevrilmiş) tablolarını yükle. Varsayılan hedef: `data/processed/narrators_only.db`. Çalıştır ve gerçekten yükle.
+7. Testler: `tests/test_etl_narrator.py`, `tests/test_derece.py` (gerçek Takrîb satırlarından en az 15 örnek ayrıştırma ve derece kodu testi).
+8. Geçiş koşulu ölçümü (plan Faz 0): "ravilerin ≥ %90'ı Takrîb kaydına bağlı". Buhârî+Müslim ravileri için ölç (Kaggle verisinde kitap bilgisi varsa onu kullan; yoksa Takrîb'in rumuzlarını (خ م) kullan). Sonucu NOTES'a yaz.
+
+Bitince pytest çalıştır ve `NOTES-veri-ravi.md`'yi AGENTS.md şablonuna göre doldur.

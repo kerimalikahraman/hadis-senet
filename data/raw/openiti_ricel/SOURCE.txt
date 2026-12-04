@@ -1,0 +1,12 @@
+kaynak_id: openiti_ricel
+Ad: Ricâl ve şerh kaynakları (OpenITI mARkdown) — Faz 3/4 RAG için ham metin; veri tabanına yüklenmez
+Kaynak URL: https://github.com/OpenITI/<depo>/tree/<commit>/data/<yazar>/<yazar.kitap>/<dosya>  (depo ve commit: commits.txt)
+İndirme tarihi: 2026-12-04
+Sürüm/commit: commits.txt (OpenITI 0350AH, 0400AH, 0750AH, 0875AH; master, 2026-12-04)
+Lisans: CC BY-NC-SA 4.0 (OpenITI corpus sürüm lisansı, https://zenodo.org/records/17767721). Ticari olmayan kullanım, atıf, aynı lisansla paylaşım. Alttaki matbu baskıların hakları ayrıca geçerli olabilir.
+Dosyalar:
+  0742Mizzi.TahdhibKamal.JK000144-ara1                         Tehzîbü'l-Kemâl (Mizzî)
+  0748Dhahabi.MizanIctidal.JK001293BK1-ara1.mARkdown           Mîzânü'l-İ'tidâl (Zehebî)
+  0327IbnAbiHatimRazi.JarhWaTacdil.Shamela0002170-ara1.completed  el-Cerh ve't-Ta'dîl (İbn Ebî Hâtim)
+  0385Daraqutni.CilalWarida.Shamela0009082-ara1.completed      el-İlelü'l-vâride (Dârekutnî)
+  0852IbnHajarCasqalani.FathBari.JK000166-ara1                 Fethu'l-Bârî (İbn Hacer)

@@ -1,0 +1,22 @@
+kaynak_id: tanzil_quran
+Ad: Kur'ân-ı Kerîm metni ve Diyanet meali (Tanzil Project)
+Kaynak URL:
+  https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2&agree=true       -> quran-uthmani.txt
+  https://tanzil.net/pub/download/index.php?quranType=simple-clean&outType=txt-2&agree=true  -> quran-simple-clean.txt
+  https://tanzil.net/trans/?transID=<meal_id>&type=txt-2                                     -> meal/<meal_id>.txt (19 meal; liste: meal/meal_listesi.tsv)
+  https://tanzil.net/trans/                                                                  -> meal/meal_listesi.tsv (dil, ad, mütercim bu sayfadan)
+  https://tanzil.net/res/text/metadata/quran-data.xml                                        -> quran-data.xml
+İndirme tarihi: 2026-12-04
+Sürüm: Tanzil Quran Text (Uthmani / Simple Clean) Version 1.1; tr.diyanet son güncelleme 2011-12-27; quran-data.xml metadata 1.0
+Lisans:
+  Metin: Creative Commons Attribution 3.0. Metin değiştirilmeden kullanılabilir; kaynak (Tanzil Project) açıkça belirtilmeli ve tanzil.net'e bağlantı verilmeli; telif bloğu dosyalarda korunur.
+  Metadata: CC BY (quran-data.xml başlığı).
+  Mealler: Tanzil çeviri koşulları (tanzil.net/trans, "Terms of Use"): yalnızca ticari olmayan kullanım; başka kullanım
+    için mütercim/yayıncıdan izin gerekir; üçten fazla çeviri kullanan uygulama tanzil.net'e bağlantı vermelidir.
+    Çevirilerin hakları mütercim/yayıncılarındadır.
+Not: Sure/ayet numaralaması Kûfe sayımıdır (6236 ayet). Fâtiha ve Tevbe dışındaki surelerde 1. ayetin başında besmele metne dâhildir (Tanzil biçimi).
+
+Tur 9 (2026-12-04) mealler (meal/): tr.yazir (Elmalılı, varsayılan), tr.diyanet, tr.vakfi, tr.golpinarli, tr.bulac, tr.ates,
+  tr.ozturk, tr.yildirim, tr.yuksel, en.sahih, en.pickthall, de.bubenheim, fr.hamidullah, ru.kuliev, fa.fooladvand,
+  ur.jalandhry, id.indonesian, bs.korkut, az.mammadaliyev. Her dosyanın "Last Update" satırı dosya sonundaki blokta.
+  Eski kökteki tr.diyanet.txt meal/tr.diyanet.txt ile bayt bayt aynıydı; meal/ altına taşındı.

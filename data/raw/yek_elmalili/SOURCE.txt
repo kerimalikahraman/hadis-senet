@@ -1,0 +1,24 @@
+kaynak_id: yek_elmalili
+Ad: Elmalılı Muhammed Hamdi Yazır, Hak Dini Kur'an Dili (tam tefsir) — Türkiye Yazma Eserler Kurumu neşri
+Neşir: Türkiye Yazma Eserler Kurumu (T.C. Kültür ve Turizm Bakanlığı), 2021-2023, 6 cilt; "İnceleme - Tenkitli Metin";
+  yayına hazırlayan A. C. Köksal – M. Kaya Özgün; ISBN 978-975-17-4868-3 (takım).
+Kaynak URL: https://ekitap.yek.gov.tr/urun/hak-dini-kur-an-dili--cilt-1-4-_743.aspx (ürün sayfası, fiyat 0,00 TL, "İndir")
+  Dosyalar: https://ekitap.yek.gov.tr/Uploads/ProductsFiles/<guid>.pdf
+    cilt1 e3bcffae-94c8-4654-b97e-caeb01ca8dbb   cilt2 58d14e6f-4b4f-44b5-bee4-255420a3bd43
+    cilt3 e8cd14a6-e6d0-4eed-aee6-a6a801480c21   cilt4 794abfb8-bcbc-4f38-b566-fe9d22c3729a
+    cilt5 77044037-3a34-41c2-9871-83f0e6ff5c83   cilt6 d0873fd6-f93b-4d09-abc9-55a45f13a8f3
+İndirme tarihi: 2026-12-04
+Sürüm: yukarıdaki PDF'ler; sha256:
+  cilt1.pdf sha256 f537a26406840643290d985d6fc71e33c1c4615d83baa851a93160dc38a546d6
+  cilt2.pdf sha256 3f85cd62a547229565ff8c2199ef3374ca27c9b36cf73b2d72c7639246f1139a
+  cilt3.pdf sha256 f08be0b10989a817fa4ab699ac2f73e870fdb6c5ed94eac2a387567673c1811d
+  cilt4.pdf sha256 55dd7f3a9a6404971827aae6e8fe87b114be80b7184faa7bb376a8a92880c6e0
+  cilt5.pdf sha256 08cab243dc039a8e42429e566f6f0a0a51a9cf1f99a907cd14ce0b9e2d72e218
+  cilt6.pdf sha256 9b7e57f4dca9732c7139c2911a04a6ac672eec4409953b7fa16150c61b3d2be5
+Lisans: belirsiz — yalnızca yerel kullanım. Müellif 1942'de vefat etti (eserin kendisi Türkiye'de 70 yıl kuralına göre
+  kamu malı olmalı); ancak bu tenkitli neşrin (editör emeği, dizgi) kullanım/dağıtım koşulları sitede belirtilmiyor.
+  Kurum ücretsiz indirmeye sunuyor; yeniden dağıtım için izin alınmalı.
+İndirme notu: sitenin TLS sertifika zinciri eksik (curl doğrulayamıyor); kullanıcı onayıyla doğrulama kapatılarak
+  (curl -k, HTTP/1.1) resmî alan adından indirildi. archive.org'daki üçüncü kişi kopyaları kullanılmadı.
+İşleme: etl/elmalili_load.py (PyMuPDF; yazı tipi/punto ile gövde-meal-dipnot ayrımı). Dipnotlar (nüsha farkları,
+  kaynak notları) alınmadı. Bozuk kodlu Arapça ibareler (~%2,4) "[Arapça ibare]" ile değiştirildi.

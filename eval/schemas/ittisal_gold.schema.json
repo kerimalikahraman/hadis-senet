@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hadis-senet.local/eval/schemas/ittisal_gold.schema.json",
+  "title": "İttisal ve Medâr Altın Set Kaydı (JSONL satırı)",
+  "description": "Faz 2 geçiş ölçütü olan 20 bilinen hadis için beklenen medâr ravi ve ittisal kopuklukları şeması.",
+  "type": "object",
+  "required": [
+    "kayit_id",
+    "hadith_id",
+    "durum",
+    "beklenen_medar_ravi_id",
+    "beklenen_kopukluklar",
+    "etiketleyen",
+    "tarih",
+    "not"
+  ],
+  "properties": {
+    "kayit_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Benzersiz kayıt kimliği (ör. 'ITT-001')"
+    },
+    "hadith_id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Ana rivayetin hadith.id kimliği"
+    },
+    "tarik_hadith_idler": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 },
+      "description": "Tarik ağacına dahil edilecek diğer rivayetlerin hadith.id listesi"
+    },
+    "hadis_ozeti": {
+      "type": "string",
+      "description": "Hadisin tanınabilir kısa başlığı veya metin başlangıcı"
+    },
+    "durum": {
+      "type": "string",
+      "enum": ["etiketlenmedi", "taslak_inceleniyor", "etiketlendi", "atlandi"],
+      "description": "Etiketleme durumu"
+    },
+    "beklenen_medar_ravi_id": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Tarik ağacının beklenen medâr (ortak düğüm) ravi_id'si; yoksa null"
+    },
+    "beklenen_medar_ad": {
+      "type": ["string", "null"],
+      "description": "İnsan okunabilir medâr ravi adı (kontrol kolaylığı için)"
+    },
+    "beklenen_kopukluklar": {
+      "type": "array",
+      "description": "Zincirde beklenen kopuk/şüpheli halka çiftleri; tam muttasıl ise boş liste []",
+      "items": {
+        "type": "object",
+        "required": ["talebe_ravi_id", "hoca_ravi_id", "beklenen_durum", "gerekce"],
+        "properties": {
+          "talebe_ravi_id": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "description": "Alt halkadaki (rivayet eden) ravi_id"
+          },
+          "hoca_ravi_id": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "description": "Üst halkadaki (kendisinden rivayet edilen) ravi_id"
+          },
+          "sira_alt": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "description": "Alt halka sırası (isteğe bağlı)"
+          },
+          "sira_ust": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "description": "Üst halka sırası (isteğe bağlı)"
+          },
+          "beklenen_durum": {
+            "type": "string",
+            "enum": ["kopuk", "supheli"],
+            "description": "check_ittisal aracından beklenen uyarı düzeyi"
+          },
+          "kopukluk_turu": {
+            "type": ["string", "null"],
+            "enum": ["inkita", "irsal", "tedlis", "muallak", "mudel", "yas_uyumsuzlugu", "sehir_farki", "diger", null],
+            "description": "Hadis usulündeki kopukluk veya şüphe türü"
+          },
+          "gerekce": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Uzman gerekçesi (ör. doğum/vefat farkı, semâ kaydı yok)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "kaynak_dayanak": {
+      "type": ["string", "null"],
+      "description": "Klasik/modern kaynak referansı (kitap, cilt, sayfa)"
+    },
+    "etiketleyen": {
+      "type": ["string", "null"]
+    },
+    "tarih": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "not": {
+      "type": ["string", "null"]
+    }
+  },
+  "additionalProperties": false
+}

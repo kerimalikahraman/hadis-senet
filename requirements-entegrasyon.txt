@@ -1,0 +1,1 @@
+pymupdf  # Tur 10: Elmalılı tefsiri PDF ayrıştırma (etl/elmalili_load.py)

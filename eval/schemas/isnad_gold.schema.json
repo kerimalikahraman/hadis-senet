@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hadis-senet.local/eval/schemas/isnad_gold.schema.json",
+  "title": "İsnad ve Ravi Eşleme Altın Set Kaydı (JSONL satırı)",
+  "description": "100 isnadlık altın setin her bir JSONL satırı için şema. Taslak kayıtlar 'durum: etiketlenmedi' ile başlar; değerlendirme yalnızca 'durum: etiketlendi' kayıtları kullanır.",
+  "type": "object",
+  "required": [
+    "hadith_id",
+    "isnad_ham",
+    "durum",
+    "beklenen_halkalar",
+    "etiketleyen",
+    "tarih",
+    "not"
+  ],
+  "properties": {
+    "hadith_id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "SQLite hadith.id birincil anahtarı"
+    },
+    "kitap": {
+      "type": "string",
+      "description": "Kaynak kitap kodu (ör. 'bukhari', 'muslim')"
+    },
+    "no": {
+      "type": "string",
+      "description": "Kitaptaki hadis numarası"
+    },
+    "isnad_ham": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Orijinal (harekeli) isnad metni"
+    },
+    "durum": {
+      "type": "string",
+      "enum": ["etiketlenmedi", "taslak_inceleniyor", "etiketlendi", "atlandi"],
+      "description": "Etiketleme durumu. run_eval.py yalnızca 'etiketlendi' kayıtlarını ölçer."
+    },
+    "tahvil_var_mi": {
+      "type": "boolean",
+      "description": "İsnadda tahvîl (ح) geçişi bulunup bulunmadığı"
+    },
+    "tabaka_grubu": {
+      "type": "string",
+      "description": "Tabakalı örnekleme grubu (ör. 'bukhari:kisa', 'muslim:tahvilli')"
+    },
+    "beklenen_halkalar": {
+      "type": "array",
+      "description": "Musannifin hocasından (sira=0) sahabeye doğru sıralı isnad halkaları",
+      "items": {
+        "type": "object",
+        "required": ["sira", "ham_ad", "sigha", "ravi_id", "emin_mi"],
+        "properties": {
+          "sira": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "0 = musannifin hocası (isnadın başı), artarak sahabeye doğru"
+          },
+          "ham_ad": {
+            "type": "string",
+            "minLength": 1,
+            "description": "İsnad metninde geçen ham ravi ismi"
+          },
+          "sigha": {
+            "type": ["string", "null"],
+            "description": "Tahammül/edâ lafzı (حدثنا, أخبرنا, عن vb.); yoksa null"
+          },
+          "ravi_id": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "description": "Veri tabanındaki narrator.ravi_id; mübhem veya veri tabanında yoksa null"
+          },
+          "emin_mi": {
+            "type": "boolean",
+            "description": "Uzman bu halka sınırı ve ravi eşlemesinden emin mi?"
+          },
+          "tahvil_grubu": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "0 = ana kol; tahvîl (ح) sonrası her yeni kol için artan tamsayı"
+          },
+          "mubhem_mi": {
+            "type": "boolean",
+            "description": "'عن رجل' gibi mübhem ravi ise true"
+          },
+          "aday_ravi_idler": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1 },
+            "description": "Ön-doldurma adayları veya emin_mi=false durumunda olası ravi_id listesi"
+          },
+          "on_doldurma_skor": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Taslak ön-doldurma sırasında resolve_narrator ilk aday skoru"
+          },
+          "not": {
+            "type": ["string", "null"],
+            "description": "Halkaya özel uzman notu"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "etiketleyen": {
+      "type": ["string", "null"],
+      "description": "Etiketleyen hadis uzmanının adı veya kısa kodu; etiketlenmediyse null"
+    },
+    "tarih": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Etiketleme tarihi (YYYY-AA-GG); etiketlenmediyse null"
+    },
+    "not": {
+      "type": ["string", "null"],
+      "description": "Kayıt geneline ilişkin not veya atlama gerekçesi"
+    }
+  },
+  "additionalProperties": false
+}

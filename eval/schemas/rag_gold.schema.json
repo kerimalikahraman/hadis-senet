@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hadis-senet.local/eval/schemas/rag_gold.schema.json",
+  "title": "RAG Değerlendirme Altın Set Kaydı (JSONL satırı — Faz 3)",
+  "description": "Faz 3 geçiş ölçütü olan 30 soruluk RAG test seti şeması (ilk 5 sonuçta doğru pasaj >= %80). Faz 3 öncesinde yalnızca şema tanımlanır.",
+  "type": "object",
+  "required": [
+    "soru_id",
+    "arac",
+    "ravi_id",
+    "soru",
+    "durum",
+    "beklenen_pasajlar",
+    "etiketleyen",
+    "tarih",
+    "not"
+  ],
+  "properties": {
+    "soru_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Benzersiz soru kimliği (ör. 'RAG-001')"
+    },
+    "arac": {
+      "type": "string",
+      "enum": ["search_rical", "find_similar_matn"],
+      "description": "Test edilecek Faz 3 RAG aracı"
+    },
+    "ravi_id": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "search_rical için zorunlu ravi_id filtresi; find_similar_matn için null"
+    },
+    "soru": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Arama sorgusu veya benzer metin sorgusu"
+    },
+    "durum": {
+      "type": "string",
+      "enum": ["etiketlenmedi", "taslak_inceleniyor", "etiketlendi", "atlandi"]
+    },
+    "beklenen_pasajlar": {
+      "type": "array",
+      "description": "İlk 5 sonuçta dönmesi beklenen en az bir doğru pasaj tanımı",
+      "items": {
+        "type": "object",
+        "required": ["kaynak_kitap", "anahtar_alinti"],
+        "properties": {
+          "kaynak_kitap": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Kaynak kitap kimliği (ör. 'tehzibul_kemal', 'mizanul_itidal', 'bukhari')"
+          },
+          "cilt": {
+            "type": ["string", "null"]
+          },
+          "sayfa": {
+            "type": ["string", "null"]
+          },
+          "soz_sahibi": {
+            "type": ["string", "null"],
+            "description": "Cerh-ta'dîl sözünün sahibi münekkid (ör. 'ابن معين')"
+          },
+          "anahtar_alinti": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Doğru pasajda geçmesi gereken orijinal Arapça ifade"
+          },
+          "parca_id": {
+            "type": ["string", "null"],
+            "description": "İndekslenmiş pasaj kimliği (varsa)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "etiketleyen": {
+      "type": ["string", "null"]
+    },
+    "tarih": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "not": {
+      "type": ["string", "null"]
+    }
+  },
+  "additionalProperties": false
+}

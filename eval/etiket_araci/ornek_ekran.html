@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hadis İsnad Etiketleme Aracı</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-soft: #fbf9f5;
+      --border: #dfd8c8;
+      --border-strong: #c5bba5;
+      --text: #1f2428;
+      --text-muted: #5d646b;
+      --accent: #1b4d5c;
+      --accent-hover: #133945;
+      --accent-soft: #e6f0f3;
+      --gold: #9a6b23;
+      --gold-soft: #fbf3e4;
+      --ok: #1f6f43;
+      --ok-soft: #e5f4ec;
+      --warn: #a35a00;
+      --warn-soft: #fff2dc;
+      --err: #9e2a2b;
+      --err-soft: #fdeaea;
+      --skip: #6b3f5b;
+      --skip-soft: #f5ebf2;
+      --shadow: 0 2px 8px rgba(27, 42, 48, 0.06);
+      --radius: 8px;
+      --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-ar: "Amiri", "Scheherazade New", "Traditional Arabic", "KFGQPC Uthman Taha Naskh", "Noto Naskh Arabic", "Geeza Pro", "Arabic Typesetting", "DejaVu Sans", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .ar {
+      font-family: var(--font-ar);
+      direction: rtl;
+      unicode-bidi: isolate;
+      text-align: right;
+    }
+
+    .mono { font-family: var(--font-mono); font-size: 12px; }
+    .muted { color: var(--text-muted); }
+    .hidden { display: none !important; }
+
+    /* Üst Çubuk */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand small {
+      font-weight: 400;
+      opacity: 0.8;
+      font-size: 12px;
+    }
+    .topbar-progress {
+      flex: 1;
+      min-width: 220px;
+      max-width: 420px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+      opacity: 0.92;
+    }
+    .progress-track {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.22);
+      overflow: hidden;
+      display: flex;
+    }
+    .prog-etiketlendi { background: #48c78e; height: 100%; }
+    .prog-inceleniyor { background: #f6b93b; height: 100%; }
+    .prog-atlandi { background: #d68cb8; height: 100%; }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+    .topbar-controls label {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .topbar-controls input {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      border-radius: 5px;
+      padding: 4px 8px;
+      width: 130px;
+      font-size: 13px;
+    }
+    .topbar-controls input::placeholder { color: rgba(255,255,255,0.65); }
+
+    /* Düğmeler */
+    button, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    button:hover:not(:disabled) { background: var(--surface-soft); border-color: var(--accent); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn-ok:hover:not(:disabled) { background: #175734; }
+    .btn-skip { background: var(--skip); color: #fff; border-color: var(--skip); }
+    .btn-skip:hover:not(:disabled) { background: #522e45; }
+    .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: #e3b778; }
+    .btn-danger { background: var(--err-soft); color: var(--err); border-color: #e4a3a3; }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.3); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.24); border-color: #fff; }
+    .btn-sm { padding: 3px 8px; font-size: 12px; }
+    .btn-xs { padding: 2px 6px; font-size: 11px; }
+
+    /* Rozetler */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-etiketlenmedi { background: #ecebe7; color: #52575c; }
+    .b-taslak_inceleniyor { background: var(--warn-soft); color: var(--warn); }
+    .b-etiketlendi { background: var(--ok-soft); color: var(--ok); }
+    .b-atlandi { background: var(--skip-soft); color: var(--skip); }
+    .b-tahvil { background: var(--gold-soft); color: var(--gold); border: 1px solid #e6cf9f; }
+    .b-emin { background: var(--ok-soft); color: var(--ok); }
+    .b-suphe { background: var(--warn-soft); color: var(--warn); }
+    .b-mubhem { background: var(--skip-soft); color: var(--skip); }
+    .b-uyum { background: #e1f3ea; color: #165e3a; border: 1px solid #a8d8bf; }
+    .b-kaynak { background: #eef2f5; color: #365060; font-family: var(--font-mono); font-size: 11px; }
+
+    /* Ana Alan */
+    main {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px 18px 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    /* Bildirim Bandı */
+    #banner {
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    #banner.info { background: var(--accent-soft); color: var(--accent); border: 1px solid #bdd4dc; }
+    #banner.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #a7d7bc; }
+    #banner.err { background: var(--err-soft); color: var(--err); border: 1px solid #e5b2b2; }
+    #banner.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #e6c68a; }
+    #banner ul { margin: 4px 0 0 18px; padding: 0; }
+
+    /* Liste Görünümü */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .filter-bar input, .filter-bar select {
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    table.list-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.list-table th, table.list-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.list-table th {
+      background: var(--surface-soft);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      position: sticky;
+      top: 52px;
+    }
+    table.list-table tbody tr { cursor: pointer; }
+    table.list-table tbody tr:hover { background: var(--accent-soft); }
+    .list-isnad {
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 540px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Kayıt Görünümü Üst Çubuk */
+    .record-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .record-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .record-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .record-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dirty-dot {
+      color: var(--warn);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* İsnad ve Metin Kutusu */
+    .isnad-box {
+      background: #fdfbf6;
+      border: 1px solid #e3dac4;
+      border-right: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 22px;
+      line-height: 2.05;
+      margin-bottom: 10px;
+    }
+    .isnad-box .tahvil-mark {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #e2c58a;
+      border-radius: 4px;
+      padding: 0 6px;
+      margin: 0 2px;
+      font-weight: 700;
+    }
+    .metin-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 18px;
+      line-height: 1.95;
+      color: #2f353b;
+      margin-bottom: 10px;
+    }
+    .record-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .field-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .field-inline select, .field-inline input[type="text"] {
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .field-grow { flex: 1; min-width: 240px; }
+    .field-grow input { width: 100%; }
+
+    /* İki Sütunlu Editör: Halkalar Tablosu + Ravi Seçim Paneli */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(520px, 1.15fr) minmax(420px, 0.95fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1100px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Halkalar Tablosu */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    table.rings-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.rings-table th, table.rings-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.rings-table th {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      background: var(--surface-soft);
+      text-align: left;
+    }
+    table.rings-table tr.ring-row { cursor: pointer; }
+    table.rings-table tr.ring-row.selected {
+      background: var(--accent-soft);
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .ring-sira {
+      font-weight: 700;
+      text-align: center;
+      width: 34px;
+      color: var(--accent);
+    }
+    .ring-tahvil-input {
+      width: 44px;
+      padding: 3px 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      text-align: center;
+    }
+    .ring-sigha-select {
+      width: 126px;
+      padding: 4px 5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: #fff;
+      font-size: 13px;
+    }
+    .ring-ham-input {
+      width: 100%;
+      min-width: 150px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-size: 18px;
+      line-height: 1.5;
+      background: #fff;
+    }
+    .ring-ravi-cell {
+      min-width: 170px;
+      font-size: 12px;
+    }
+    .ring-ravi-name {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .ring-ops {
+      display: flex;
+      gap: 3px;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+    }
+
+    /* Halka Bölme Çubuğu */
+    .split-panel {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--gold-soft);
+      border: 1px solid #e2c58a;
+      border-radius: 6px;
+    }
+    .split-words {
+      display: flex;
+      flex-direction: row-reverse;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      margin: 8px 0;
+    }
+    .split-word {
+      font-family: var(--font-ar);
+      font-size: 19px;
+      padding: 2px 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .split-cut {
+      padding: 2px 6px;
+      font-size: 11px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .split-cut:hover { background: var(--accent-hover); }
+
+    /* Sağ Panel: Aktif Halka & Ravi Seçici */
+    .inspector-sticky {
+      position: sticky;
+      top: 64px;
+      max-height: calc(100vh - 82px);
+      overflow-y: auto;
+    }
+    .ring-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 10px 0;
+      padding: 8px 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .ring-note-box {
+      width: 100%;
+      padding: 6px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    /* Ravi Kartı */
+    .ravi-card {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .ravi-card.is-selected {
+      border: 2px solid var(--ok);
+      background: #f5fbf7;
+    }
+    .ravi-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .ravi-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #162830;
+    }
+    .ravi-ids {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 4px 0 6px;
+    }
+    .ravi-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 4px 10px;
+      font-size: 12px;
+      margin: 6px 0;
+      padding: 6px 8px;
+      background: var(--surface-soft);
+      border-radius: 5px;
+    }
+    .ravi-meta-grid b { color: var(--text-muted); font-weight: 600; }
+    .grading-box {
+      margin-top: 6px;
+      padding: 6px 9px;
+      background: #fcfaf4;
+      border-right: 3px solid var(--gold);
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .grading-lafz {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #2b261d;
+    }
+    .grading-src {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .search-row {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .search-row input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    /* Kısayol Modalı */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 30, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 560px;
+      width: 100%;
+      padding: 18px 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .modal-box h3 { margin: 0 0 10px; color: var(--accent); }
+    .kbd-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .kbd-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #f1efe9;
+      border: 1px solid #ccc5b6;
+      border-radius: 4px;
+      box-shadow: 0 1px 0 #ccc5b6;
+    }
+    .static-notice {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #e2c58a;
+      padding: 7px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Hadis İsnad Etiketleme Aracı</span>
+      <small id="meta-dosya-bilgi"></small>
+    </div>
+
+    <div class="topbar-progress">
+      <div class="progress-label">
+        <span id="prog-ozet">Yükleniyor...</span>
+        <span id="prog-yuzde">0%</span>
+      </div>
+      <div class="progress-track" title="Etiketleme ilerlemesi">
+        <div class="prog-etiketlendi" id="prog-bar-ok" style="width:0%"></div>
+        <div class="prog-inceleniyor" id="prog-bar-wip" style="width:0%"></div>
+        <div class="prog-atlandi" id="prog-bar-skip" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label for="uzman-ad-input">Uzman:</label>
+      <input id="uzman-ad-input" type="text" placeholder="Adınız / Kod">
+      <button type="button" class="btn-ghost" id="btn-liste-gorunumu">Liste (Alt+L)</button>
+      <button type="button" class="btn-ghost" id="btn-kisayollar" title="Klavye kısayolları">Kısayollar (?)</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="static-notice" class="static-notice hidden">
+      Statik fikstür örneği (salt okunur ön izleme) — gerçek etiketleme için sunucuyu
+      <code>.venv/bin/python -m eval.etiket_araci.sunucu --gold ... --db ...</code> ile başlatın.
+    </div>
+
+    <div id="banner" class="hidden" role="alert">
+      <div id="banner-text"></div>
+      <div id="banner-actions"></div>
+    </div>
+
+    <!-- 1. LİSTE GÖRÜNÜMÜ -->
+    <section id="view-list">
+      <div class="card">
+        <div class="filter-bar">
+          <div class="pill-group" id="durum-filtreleri">
+            <button type="button" class="pill active" data-durum="hepsi">Tümü (<span id="cnt-hepsi">0</span>)</button>
+            <button type="button" class="pill" data-durum="etiketlenmedi">Etiketlenmedi (<span id="cnt-etiketlenmedi">0</span>)</button>
+            <button type="button" class="pill" data-durum="taslak_inceleniyor">İnceleniyor (<span id="cnt-taslak_inceleniyor">0</span>)</button>
+            <button type="button" class="pill" data-durum="etiketlendi">Etiketlendi (<span id="cnt-etiketlendi">0</span>)</button>
+            <button type="button" class="pill" data-durum="atlandi">Atlandı (<span id="cnt-atlandi">0</span>)</button>
+          </div>
+          <select id="filtre-kitap" aria-label="Kitap filtresi">
+            <option value="">Tüm kitaplar</option>
+            <option value="bukhari">Buhârî</option>
+            <option value="muslim">Müslim</option>
+          </select>
+          <label class="field-inline">
+            <input type="checkbox" id="filtre-tahvil"> Yalnızca tahvîlli (ح)
+          </label>
+          <input type="search" id="filtre-arama" placeholder="Hadis no veya Arapça parça ara..." style="min-width:220px;flex:1;">
+        </div>
+
+        <table class="list-table">
+          <thead>
+            <tr>
+              <th style="width:62px;">No</th>
+              <th style="width:125px;">Kitap / Hadis</th>
+              <th style="width:130px;">Grup</th>
+              <th style="width:70px;">Halka</th>
+              <th>İsnad Ön İzlemesi</th>
+              <th style="width:135px;">Durum</th>
+              <th style="width:135px;">Uzman / Tarih</th>
+              <th style="width:70px;"></th>
+            </tr>
+          </thead>
+          <tbody id="list-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. KAYIT GÖRÜNÜMÜ -->
+    <section id="view-record" class="hidden">
+      <div class="record-toolbar">
+        <div class="record-nav">
+          <button type="button" id="btn-geri-liste">← Liste</button>
+          <button type="button" id="btn-onceki" title="Önceki kayıt (Alt+←)">◀ Önceki</button>
+          <span class="record-title" id="rec-baslik">#—</span>
+          <button type="button" id="btn-sonraki" title="Sonraki kayıt (Alt+→)">Sonraki ▶</button>
+          <span class="badge b-kaynak" id="rec-surum-badge">Sürüm: 1</span>
+          <span class="dirty-dot hidden" id="rec-dirty-badge">● Kaydedilmemiş değişiklik</span>
+        </div>
+
+        <div class="record-actions">
+          <button type="button" class="btn-primary" id="btn-kaydet" title="Kaydet (Ctrl+S)">Kaydet</button>
+          <button type="button" class="btn-ok" id="btn-etiketlendi" title="Etiketlendi olarak kaydet ve sonrakine geç (Ctrl+Enter)">✓ Etiketlendi &amp; Sonraki</button>
+          <button type="button" class="btn-skip" id="btn-atlandi" title="Kaydı atlandı olarak işaretle">⊘ Atlandı</button>
+        </div>
+      </div>
+
+      <!-- İsnad + Metin Ön İzleme Kartı -->
+      <div class="card">
+        <div class="section-head">
+          <h2>Orijinal Harekeli İsnad ve Metin Ön İzlemesi</h2>
+          <div id="rec-kaynak-etiket" class="muted mono"></div>
+        </div>
+        <div id="rec-isnad-ham" class="isnad-box ar" lang="ar"></div>
+        <details id="rec-metin-details" open>
+          <summary style="cursor:pointer;font-size:12px;color:var(--text-muted);margin-bottom:6px;">
+            Hadis Metni Ön İzlemesi <span id="rec-bab-bilgi"></span>
+          </summary>
+          <div id="rec-metin-ham" class="metin-box ar" lang="ar"></div>
+        </details>
+        <div id="rec-zincirler-bilgi" class="hidden" style="font-size:12px;margin-bottom:8px;"></div>
+
+        <div class="record-meta-row">
+          <label class="field-inline">
+            <b>Durum:</b>
+            <select id="rec-durum">
+              <option value="etiketlenmedi">Etiketlenmedi</option>
+              <option value="taslak_inceleniyor">Taslak inceleniyor</option>
+              <option value="etiketlendi">Etiketlendi</option>
+              <option value="atlandi">Atlandı</option>
+            </select>
+          </label>
+          <label class="field-inline">
+            <input type="checkbox" id="rec-tahvil"> <b>Tahvîl (ح) var</b>
+          </label>
+          <label class="field-inline">
+            <b>Etiketleyen:</b>
+            <input type="text" id="rec-etiketleyen" placeholder="Uzman adı/kodu" style="width:140px;">
+          </label>
+          <label class="field-inline field-grow">
+            <b>Kayıt Notu:</b>
+            <input type="text" id="rec-not" placeholder="Genel not veya atlama gerekçesi...">
+          </label>
+        </div>
+      </div>
+
+      <!-- Halkalar Tablosu + Ravi Seçici -->
+      <div class="workspace-grid">
+        <div class="card">
+          <div class="section-head">
+            <h2>İsnad Halkaları <small class="muted">(sira 0 = musannifin hocası → sahabe)</small></h2>
+            <div>
+              <button type="button" class="btn-sm" id="btn-halka-ekle-basa">+ Başa Ekle</button>
+              <button type="button" class="btn-sm" id="btn-halka-ekle-sona">+ Sona Ekle</button>
+            </div>
+          </div>
+
+          <table class="rings-table">
+            <thead>
+              <tr>
+                <th style="width:36px;text-align:center;">Sıra</th>
+                <th id="th-tahvil" class="hidden" style="width:52px;">Kol</th>
+                <th style="width:130px;">Sîga</th>
+                <th>Ham Ad (RTL)</th>
+                <th>Seçili Ravi</th>
+                <th style="width:142px;text-align:right;">Sınır İşlemi</th>
+              </tr>
+            </thead>
+            <tbody id="rings-tbody"></tbody>
+          </table>
+
+          <div id="split-panel" class="split-panel hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b id="split-title">Halkayı böl: kesim noktasını (✂) tıklayın</b>
+              <button type="button" class="btn-xs" id="btn-split-kapat">İptal</button>
+            </div>
+            <div id="split-words" class="split-words"></div>
+          </div>
+        </div>
+
+        <div class="card inspector-sticky">
+          <div class="section-head">
+            <h2 id="ins-baslik">Halka Ayrıntısı ve Ravi Seçimi</h2>
+            <span id="ins-skor-badge" class="badge b-kaynak hidden"></span>
+          </div>
+
+          <div id="ins-bos" class="muted">Düzenlemek için soldan bir halka seçin.</div>
+
+          <div id="ins-govde" class="hidden">
+            <div class="ring-flags">
+              <label class="field-inline">
+                <input type="checkbox" id="ins-emin-degil">
+                <b>Emin değilim</b> <span class="muted">(emin_mi=false, Alt+E)</span>
+              </label>
+              <button type="button" class="btn-sm btn-warn" id="btn-mubhem" title="Mübhem ravi işaretle (Alt+M)">Mübhem (رجل vb.)</button>
+              <button type="button" class="btn-sm" id="btn-bilinmiyor" title="Veri tabanında yok / bilinmiyor">Bilinmiyor (null)</button>
+            </div>
+
+            <input type="text" id="ins-not" class="ring-note-box" placeholder="Halka notu veya mübhem/tereddüt gerekçesi...">
+
+            <div style="margin-bottom:12px;">
+              <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:5px;">
+                SEÇİLİ RAVİ (Veri Tabanı Kaydı)
+              </div>
+              <div id="ins-secili-kart"></div>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:5px;display:flex;justify-content:space-between;">
+                <span>ÖN-DOLDURMA ADAYLARI <small class="muted">(değiştirilmeden saklanır — Alt+1/2/3)</small></span>
+                <span id="ins-on-doldurma-bilgi" class="mono muted"></span>
+              </div>
+              <div id="ins-adaylar"></div>
+            </div>
+
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">
+                VERİ TABANINDA RAVİ ARA <small class="muted">(narrator_alias · normalize_name · Alt+F)</small>
+              </div>
+              <div class="search-row">
+                <input type="search" id="ravi-ara-input" class="ar" lang="ar" placeholder="Ravi adı, künye, nisbe veya ravi_id / #takrib_no...">
+                <button type="button" class="btn-primary" id="btn-ravi-ara">Ara</button>
+              </div>
+              <div id="ravi-ara-durum" class="muted" style="font-size:12px;margin-bottom:6px;"></div>
+              <div id="ravi-ara-sonuclar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Kısayollar Yardım Penceresi -->
+  <div id="modal-kisayol" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3>Klavye Kısayolları</h3>
+        <button type="button" class="btn-sm" id="btn-modal-kapat">Kapat (Esc)</button>
+      </div>
+      <table class="kbd-table">
+        <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Mevcut kaydı kaydet</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Kaydı <b>etiketlendi</b> yap, kaydet ve sonraki kayda geç</td></tr>
+        <tr><td><kbd>Alt</kbd> + <kbd>→</kbd> veya <kbd>Alt</kbd> + <kbd>N</kbd></td><td>Sonraki kayıt</td></tr>
+        <tr><td><kbd>Alt</kbd> + <kbd>←</kbd> veya <kbd>Alt</kbd> + <kbd>P</kbd></td><td>Önceki kayıt</td></tr>
+        <tr><td><kbd>Alt</kbd> + <kbd>↓</kbd> / <kbd>↑</kbd></td><td>Sonraki / önceki halka</td></tr>
+        <tr><td><kbd>Alt</kbd> + <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Aktif halkanın 1., 2. veya 3. ön-doldurma adayını seç</td></tr>
+        <tr><td><kbd>Alt</kbd> + <kbd>E</kbd></td><td>Aktif halka için "Emin değilim" durumunu aç/kapa</td></tr>
+        <tr><td><kbd>Alt</kbd> + <kbd>M</kbd></td><td>Aktif halkayı "Mübhem (ravi_id=null)" olarak işaretle</td></tr>
+        <tr><td><kbd>Alt</kbd> + <kbd>F</kbd></td><td>Ravi arama kutusuna odaklan</td></tr>
+        <tr><td><kbd>Alt</kbd> + <kbd>L</kbd></td><td>Liste görünümüne dön</td></tr>
+        <tr><td><kbd>?</kbd></td><td>Bu kısayol penceresini aç/kapa</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <script>window.__STATIC_DATA__ = {"meta": {"sighalar": [{"sigha": "حدثنا", "tur": "sema", "tur_ar": "سماع", "tasrih": true, "kisaltmalar": ["ثنا", "نا", "دنا"], "aciklama": "Bize tahdîs etti / anlattı (doğrudan işitme, cemaatle).", "norm": "حدثنا", "kisaltmalar_norm": ["ثنا", "نا", "دنا"]}, {"sigha": "حدثني", "tur": "sema", "tur_ar": "سماع", "tasrih": true, "kisaltmalar": ["ثني", "ني"], "aciklama": "Bana tahdîs etti / anlattı (doğrudan işitme, tek başına).", "norm": "حدثني", "kisaltmalar_norm": ["ثني", "ني"]}, {"sigha": "حدثه", "tur": "sema", "tur_ar": "سماع", "tasrih": true, "kisaltmalar": [], "aciklama": "Ona tahdîs etti / anlattı (üçüncü şahıs aktarımıyla doğrudan işitme).", "norm": "حدثه", "kisaltmalar_norm": []}, {"sigha": "حدثهم", "tur": "sema", "tur_ar": "سماع", "tasrih": true, "kisaltmalar": [], "aciklama": "Onlara tahdîs etti.", "norm": "حدثهم", "kisaltmalar_norm": []}, {"sigha": "أخبرنا", "tur": "ihbar", "tur_ar": "إخبار", "tasrih": true, "kisaltmalar": ["أنا", "أرنا", "أخ"], "aciklama": "Bize haber verdi (genellikle hocaya okuma / arz yoluyla).", "norm": "اخبرنا", "kisaltmalar_norm": ["انا", "ارنا", "اخ"]}, {"sigha": "أخبرني", "tur": "ihbar", "tur_ar": "إخبار", "tasrih": true, "kisaltmalar": ["أني"], "aciklama": "Bana haber verdi (arz veya doğrudan semâ).", "norm": "اخبرني", "kisaltmalar_norm": ["اني"]}, {"sigha": "أخبره", "tur": "ihbar", "tur_ar": "إخبار", "tasrih": true, "kisaltmalar": [], "aciklama": "Ona haber verdi.", "norm": "اخبره", "kisaltmalar_norm": []}, {"sigha": "أنبأنا", "tur": "inba", "tur_ar": "إنباء", "tasrih": true, "kisaltmalar": ["أبنا"], "aciklama": "Bize bildirdi (mütekaddimînde ihbar, müteahhirînde çoğunlukla icâzet).", "norm": "انبانا", "kisaltmalar_norm": ["ابنا"]}, {"sigha": "أنبأني", "tur": "inba", "tur_ar": "إنباء", "tasrih": true, "kisaltmalar": [], "aciklama": "Bana bildirdi.", "norm": "انباني", "kisaltmalar_norm": []}, {"sigha": "أنبأه", "tur": "inba", "tur_ar": "إنباء", "tasrih": true, "kisaltmalar": [], "aciklama": "Ona bildirdi.", "norm": "انباه", "kisaltmalar_norm": []}, {"sigha": "نبأنا", "tur": "inba", "tur_ar": "إنباء", "tasrih": true, "kisaltmalar": [], "aciklama": "Bize bildirdi (أنبأنا ile eş anlamlı).", "norm": "نبانا", "kisaltmalar_norm": []}, {"sigha": "نبأني", "tur": "inba", "tur_ar": "إنباء", "tasrih": true, "kisaltmalar": [], "aciklama": "Bana bildirdi.", "norm": "نباني", "kisaltmalar_norm": []}, {"sigha": "سمعت", "tur": "sema", "tur_ar": "سماع", "tasrih": true, "kisaltmalar": [], "aciklama": "İşittim (en açık doğrudan semâ sîgası).", "norm": "سمعت", "kisaltmalar_norm": []}, {"sigha": "سمع", "tur": "sema", "tur_ar": "سماع", "tasrih": true, "kisaltmalar": [], "aciklama": "İşitti (üçüncü şahıs doğrudan semâ bildirimi).", "norm": "سمع", "kisaltmalar_norm": []}, {"sigha": "سمعنا", "tur": "sema", "tur_ar": "سماع", "tasrih": true, "kisaltmalar": [], "aciklama": "İşittik.", "norm": "سمعنا", "kisaltmalar_norm": []}, {"sigha": "عن", "tur": "an'ane", "tur_ar": "عنعنة", "tasrih": false, "kisaltmalar": [], "aciklama": "'...den' (muhtemel ittisal; müdellis ravide doğrudan semâ kesinleştirmez).", "norm": "عن", "kisaltmalar_norm": []}, {"sigha": "أن", "tur": "enne", "tur_ar": "أننة", "tasrih": false, "kisaltmalar": [], "aciklama": "'...nın şöyle dediğini' (an'ane hükmünde, tasrîh-i semâ içermez).", "norm": "ان", "kisaltmalar_norm": []}, {"sigha": "قال", "tur": "kavl", "tur_ar": "قول", "tasrih": false, "kisaltmalar": [], "aciklama": "Dedi (bağlama göre semâ veya ta'lîk / münkatı olabilir).", "norm": "قال", "kisaltmalar_norm": []}, {"sigha": "ذكر", "tur": "kavl", "tur_ar": "قول", "tasrih": false, "kisaltmalar": [], "aciklama": "Zikretti / anlattı.", "norm": "ذكر", "kisaltmalar_norm": []}, {"sigha": "كتب إلي", "tur": "mukatebe", "tur_ar": "مكاتبة", "tasrih": false, "kisaltmalar": ["كتب إلينا", "كتب إليه"], "aciklama": "Bana/bize/ona yazdı (mükâtebe yoluyla rivayet).", "norm": "كتب الي", "kisaltmalar_norm": ["كتب الينا", "كتب اليه"]}, {"sigha": "ناولني", "tur": "munavele", "tur_ar": "مناولة", "tasrih": false, "kisaltmalar": ["ناولنا"], "aciklama": "Bana/bize elden verdi (münâvele).", "norm": "ناولني", "kisaltmalar_norm": ["ناولنا"]}, {"sigha": "أجاز لي", "tur": "icaze", "tur_ar": "إجازة", "tasrih": false, "kisaltmalar": ["أجاز لنا", "إجازة"], "aciklama": "İcâzet verdi (rivayet izni).", "norm": "اجاز لي", "kisaltmalar_norm": ["اجاز لنا", "اجازه"]}, {"sigha": "قرأت على", "tur": "arz", "tur_ar": "عرض", "tasrih": true, "kisaltmalar": ["قرئ على"], "aciklama": "Huzurunda okudum / okundu (kırâat ale'ş-şeyh / arz).", "norm": "قرات علي", "kisaltmalar_norm": ["قرئ علي"]}, {"sigha": "بلغني", "tur": "belag", "tur_ar": "بلاغ", "tasrih": false, "kisaltmalar": ["بلغنا", "بلغه"], "aciklama": "Bana ulaştı (belâğ; arada düşen ravi bulunabilir).", "norm": "بلغني", "kisaltmalar_norm": ["بلغنا", "بلغه"]}], "tahvil": {"isaret": "ح", "norm": "ح", "ad": "tahvîl", "ad_ar": "تحويل الإسناد", "aciklama": "Bir isnad zincirinden (tarikten) diğerine geçişi gösteren kısaltma işareti."}, "durumlar": ["etiketlenmedi", "taslak_inceleniyor", "etiketlendi", "atlandi"], "varsayilan_etiketleyen": "Örnek Uzman", "gold_dosya": "fikstur_taslak.jsonl (statik örnek)", "db_dosya": "TEST_FIXTURE"}, "liste": {"toplam": 2, "ozet_durumlar": {"etiketlenmedi": 1, "taslak_inceleniyor": 1, "etiketlendi": 0, "atlandi": 0}, "kayitlar": [{"sira_no": 1, "hadith_id": 1, "kitap": "bukhari", "no": "1", "durum": "taslak_inceleniyor", "tahvil_var_mi": false, "tabaka_grubu": "bukhari:uzun", "halka_sayisi": 6, "etiketleyen": "Örnek Uzman", "tarih": "2026-12-03", "not": "TEST_FIXTURE statik örnek kaydı (Buhârî 1).", "surum": 1, "isnad_ozet": "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ، قَالَ حَدَّثَنَا سُفْيَانُ، قَالَ حَدَّثَنَا يَحْيَى بْنُ سَع…"}, {"sira_no": 2, "hadith_id": 2, "kitap": "synthetic", "no": "KOPUK-1", "durum": "etiketlenmedi", "tahvil_var_mi": false, "tabaka_grubu": "synthetic:kisa", "halka_sayisi": 3, "etiketleyen": null, "tarih": null, "not": null, "surum": 1, "isnad_ozet": "حَدَّثَنَا الْحُمَيْدِيُّ، قَالَ حَدَّثَنَا سُفْيَانُ، عَنْ عُمَرَ بْنِ الْخَطَّابِ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى …"}]}, "kayitDetay": {"sira_no": 1, "surum": 1, "kayit": {"hadith_id": 1, "kitap": "bukhari", "no": "1", "isnad_ham": "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ، قَالَ حَدَّثَنَا سُفْيَانُ، قَالَ حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الأَنْصَارِيُّ، قَالَ أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ، أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ، يَقُولُ سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ ـ رضى الله عنه ـ عَلَى الْمِنْبَرِ قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ", "durum": "taslak_inceleniyor", "tahvil_var_mi": false, "tabaka_grubu": "bukhari:uzun", "beklenen_halkalar": [{"sira": 0, "ham_ad": "الحميدي عبد الله بن الزبير", "sigha": "حدثنا", "ravi_id": 6, "takrib_no": null, "tam_ad": "عبد الله بن الزبير بن عيسى الحميدي", "emin_mi": true, "aday_ravi_idler": [6, 7], "on_doldurma_skor": 0.94, "not": null}, {"sira": 1, "ham_ad": "سفيان", "sigha": "حدثنا", "ravi_id": 5, "takrib_no": null, "tam_ad": "سفيان بن عيينة بن أبي عمران الهلالي", "emin_mi": true, "aday_ravi_idler": [5], "on_doldurma_skor": 0.98, "not": null}, {"sira": 2, "ham_ad": "يحيى بن سعيد الأنصاري", "sigha": "حدثنا", "ravi_id": 4, "takrib_no": null, "tam_ad": "يحيى بن سعيد بن قيس الأنصاري", "emin_mi": true, "aday_ravi_idler": [4], "on_doldurma_skor": 1.0, "not": null}, {"sira": 3, "ham_ad": "محمد بن إبراهيم التيمي", "sigha": "أخبرني", "ravi_id": 3, "takrib_no": null, "tam_ad": "محمد بن إبراهيم بن الحارث التيمي", "emin_mi": true, "aday_ravi_idler": [3], "on_doldurma_skor": 1.0, "not": null}, {"sira": 4, "ham_ad": "علقمة بن وقاص الليثي", "sigha": "سمع", "ravi_id": 2, "takrib_no": null, "tam_ad": "علقمة بن وقاص الليثي", "emin_mi": true, "aday_ravi_idler": [2], "on_doldurma_skor": 1.0, "not": null}, {"sira": 5, "ham_ad": "عمر بن الخطاب", "sigha": "سمعت", "ravi_id": 1, "takrib_no": null, "tam_ad": "عمر بن الخطاب", "emin_mi": true, "aday_ravi_idler": [1], "on_doldurma_skor": 1.0, "not": null}], "etiketleyen": "Örnek Uzman", "tarih": "2026-12-03", "not": "TEST_FIXTURE statik örnek kaydı (Buhârî 1)."}, "hadis": {"hadith_id": 1, "kitap": "bukhari", "bab": "بدء الوحي", "no": "1", "isnad_ham": "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ، قَالَ حَدَّثَنَا سُفْيَانُ، قَالَ حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الأَنْصَارِيُّ، قَالَ أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ، أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ، يَقُولُ سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ ـ رضى الله عنه ـ عَلَى الْمِنْبَرِ قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ", "metin_ham": "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى", "tam_ham": "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ، قَالَ حَدَّثَنَا سُفْيَانُ، قَالَ حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الأَنْصَارِيُّ، قَالَ أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ، أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ، يَقُولُ سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ ـ رضى الله عنه ـ عَلَى الْمِنْبَرِ قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى", "kaynak": "TEST_FIXTURE", "zincirler": []}, "raviler": {"1": {"bulundu": true, "ravi_id": 1, "tam_ad": "عمر بن الخطاب", "kunye": "أبو حفص", "nisbe": "العدوي", "lakap": null, "dogum": null, "vefat": 23, "tabaka": 1, "sehir": "المدينة", "kaynak": "TEST_FIXTURE", "takrib_no": null, "kaggle_id": null, "rumuz": [], "dereceler": [{"munekkid": "ابن حجر", "lafz": "صحابي", "derece_kodu": 1, "kaynak": "TEST_FIXTURE", "cilt": null, "sayfa": null}], "varyantlar": ["عمر", "عمر بن الخطاب", "أمير المؤمنين عمر"], "hoca_sayisi": 0, "talebe_sayisi": 1}, "2": {"bulundu": true, "ravi_id": 2, "tam_ad": "علقمة بن وقاص الليثي", "kunye": null, "nisbe": "الليثي", "lakap": null, "dogum": null, "vefat": 80, "tabaka": 2, "sehir": "المدينة", "kaynak": "TEST_FIXTURE", "takrib_no": null, "kaggle_id": null, "rumuz": [], "dereceler": [{"munekkid": "ابن حجر", "lafz": "ثقة ثبت", "derece_kodu": 2, "kaynak": "TEST_FIXTURE", "cilt": null, "sayfa": null}], "varyantlar": ["علقمة", "علقمة بن وقاص", "علقمة بن وقاص الليثي"], "hoca_sayisi": 1, "talebe_sayisi": 1}, "3": {"bulundu": true, "ravi_id": 3, "tam_ad": "محمد بن إبراهيم بن الحارث التيمي", "kunye": "أبو عبد الله", "nisbe": "التيمي", "lakap": null, "dogum": null, "vefat": 120, "tabaka": 4, "sehir": "المدينة", "kaynak": "TEST_FIXTURE", "takrib_no": null, "kaggle_id": null, "rumuz": [], "dereceler": [{"munekkid": "ابن حجر", "lafz": "ثقة له أفراد", "derece_kodu": 3, "kaynak": "TEST_FIXTURE", "cilt": null, "sayfa": null}], "varyantlar": ["محمد بن إبراهيم", "محمد بن إبراهيم التيمي"], "hoca_sayisi": 1, "talebe_sayisi": 1}, "4": {"bulundu": true, "ravi_id": 4, "tam_ad": "يحيى بن سعيد بن قيس الأنصاري", "kunye": "أبو سعيد", "nisbe": "الأنصاري", "lakap": null, "dogum": null, "vefat": 144, "tabaka": 5, "sehir": "المدينة", "kaynak": "TEST_FIXTURE", "takrib_no": null, "kaggle_id": null, "rumuz": [], "dereceler": [{"munekkid": "ابن حجر", "lafz": "ثقة ثبت", "derece_kodu": 2, "kaynak": "TEST_FIXTURE", "cilt": null, "sayfa": null}], "varyantlar": ["يحيى بن سعيد", "يحيى بن سعيد الأنصاري"], "hoca_sayisi": 1, "talebe_sayisi": 1}, "5": {"bulundu": true, "ravi_id": 5, "tam_ad": "سفيان بن عيينة بن أبي عمران الهلالي", "kunye": "أبو محمد", "nisbe": "الهلالي", "lakap": null, "dogum": null, "vefat": 198, "tabaka": 8, "sehir": "مكة", "kaynak": "TEST_FIXTURE", "takrib_no": null, "kaggle_id": null, "rumuz": [], "dereceler": [{"munekkid": "ابن حجر", "lafz": "ثقة حافظ فقيه إمام حجة", "derece_kodu": 2, "kaynak": "TEST_FIXTURE", "cilt": null, "sayfa": null}], "varyantlar": ["سفيان", "ابن عيينة", "سفيان بن عيينة"], "hoca_sayisi": 1, "talebe_sayisi": 1}, "6": {"bulundu": true, "ravi_id": 6, "tam_ad": "عبد الله بن الزبير بن عيسى الحميدي", "kunye": "أبو بكر", "nisbe": "الحميدي", "lakap": null, "dogum": null, "vefat": 219, "tabaka": 10, "sehir": "مكة", "kaynak": "TEST_FIXTURE", "takrib_no": null, "kaggle_id": null, "rumuz": [], "dereceler": [{"munekkid": "ابن حجر", "lafz": "ثقة حافظ فقيه", "derece_kodu": 2, "kaynak": "TEST_FIXTURE", "cilt": null, "sayfa": null}], "varyantlar": ["الحميدي", "عبد الله بن الزبير", "الحميدي عبد الله بن الزبير"], "hoca_sayisi": 1, "talebe_sayisi": 0}, "7": {"bulundu": true, "ravi_id": 7, "tam_ad": "عبد الله بن الزبير بن العوام", "kunye": "أبو بكر", "nisbe": "الأسدي", "lakap": null, "dogum": null, "vefat": 73, "tabaka": 1, "sehir": "مكة", "kaynak": "TEST_FIXTURE", "takrib_no": null, "kaggle_id": null, "rumuz": [], "dereceler": [{"munekkid": "ابن حجر", "lafz": "صحابي", "derece_kodu": 1, "kaynak": "TEST_FIXTURE", "cilt": null, "sayfa": null}], "varyantlar": ["ابن الزبير", "عبد الله بن الزبير"], "hoca_sayisi": 0, "talebe_sayisi": 0}}, "komsu_baglantilar": {"6->5": {"kayitli": true, "kaynaklar": ["TEST_FIXTURE"]}, "5->4": {"kayitli": true, "kaynaklar": ["TEST_FIXTURE"]}, "4->3": {"kayitli": true, "kaynaklar": ["TEST_FIXTURE"]}, "3->2": {"kayitli": true, "kaynaklar": ["TEST_FIXTURE"]}, "2->1": {"kayitli": true, "kaynaklar": ["TEST_FIXTURE"]}}}};</script>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const DURUM_AD = {
+      etiketlenmedi: "Etiketlenmedi",
+      taslak_inceleniyor: "İnceleniyor",
+      etiketlendi: "Etiketlendi",
+      atlandi: "Atlandı"
+    };
+
+    const state = {
+      staticMode: Boolean(window.__STATIC_DATA__),
+      meta: null,
+      liste: [],
+      ozet: { etiketlenmedi: 0, taslak_inceleniyor: 0, etiketlendi: 0, atlandi: 0 },
+      filtreDurum: "hepsi",
+      filtreKitap: "",
+      filtreTahvil: false,
+      filtreArama: "",
+      aktifView: "list",
+      aktifHadithId: null,
+      aktifSiraNo: null,
+      aktifSurum: 1,
+      aktifKayit: null,
+      aktifHadis: null,
+      raviler: {},
+      komsuBaglantilar: {},
+      seciliHalkaIdx: 0,
+      dirty: false,
+      splitIdx: null,
+      aramaSonuclari: [],
+      aramaTimer: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      if (s === null || s === undefined) return "";
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showBanner(type, text, items, extraBtn) {
+      const el = $("banner");
+      el.className = type;
+      let html = `<div>${esc(text)}</div>`;
+      if (items && items.length) {
+        html += "<ul>" + items.map((x) => `<li>${esc(x)}</li>`).join("") + "</ul>";
+      }
+      $("banner-text").innerHTML = html;
+      const act = $("banner-actions");
+      act.innerHTML = "";
+      if (extraBtn) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-sm";
+        b.textContent = extraBtn.label;
+        b.onclick = extraBtn.onClick;
+        act.appendChild(b);
+      }
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "btn-xs";
+      closeBtn.textContent = "×";
+      closeBtn.onclick = hideBanner;
+      act.appendChild(closeBtn);
+    }
+
+    function hideBanner() {
+      $("banner").className = "hidden";
+    }
+
+    function setDirty(flag) {
+      state.dirty = Boolean(flag);
+      $("rec-dirty-badge").classList.toggle("hidden", !state.dirty);
+    }
+
+    function getUzmanAdi() {
+      const v = $("uzman-ad-input").value.trim();
+      if (v) return v;
+      return (state.meta && state.meta.varsayilan_etiketleyen) || "";
+    }
+
+    async function apiGet(url) {
+      const res = await fetch(url, { headers: { Accept: "application/json" } });
+      const data = await res.json();
+      if (!res.ok) {
+        const err = new Error(data.hata || `HTTP ${res.status}`);
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    async function apiPut(url, body) {
+      const res = await fetch(url, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const err = new Error(data.hata || `HTTP ${res.status}`);
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    function renderProgress() {
+      const toplam = state.liste.length || 1;
+      const o = state.ozet || {};
+      const ok = o.etiketlendi || 0;
+      const wip = o.taslak_inceleniyor || 0;
+      const skip = o.atlandi || 0;
+      const bos = o.etiketlenmedi || 0;
+      const pct = Math.round(((ok + skip) / toplam) * 100);
+
+      $("prog-ozet").textContent =
+        `${ok} etiketlendi · ${wip} inceleniyor · ${skip} atlandı · ${bos} bekliyor (Toplam ${state.liste.length})`;
+      $("prog-yuzde").textContent = `${pct}%`;
+      $("prog-bar-ok").style.width = `${(ok / toplam) * 100}%`;
+      $("prog-bar-wip").style.width = `${(wip / toplam) * 100}%`;
+      $("prog-bar-skip").style.width = `${(skip / toplam) * 100}%`;
+
+      $("cnt-hepsi").textContent = state.liste.length;
+      $("cnt-etiketlenmedi").textContent = bos;
+      $("cnt-taslak_inceleniyor").textContent = wip;
+      $("cnt-etiketlendi").textContent = ok;
+      $("cnt-atlandi").textContent = skip;
+    }
+
+    function filteredList() {
+      const q = state.filtreArama.trim().toLowerCase();
+      return state.liste.filter((row) => {
+        if (state.filtreDurum !== "hepsi" && row.durum !== state.filtreDurum) return false;
+        if (state.filtreKitap && row.kitap !== state.filtreKitap) return false;
+        if (state.filtreTahvil && !row.tahvil_var_mi) return false;
+        if (q) {
+          const hay = `${row.sira_no} ${row.hadith_id} ${row.kitap || ""} ${row.no || ""} ${row.tabaka_grubu || ""} ${row.isnad_ozet || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderList() {
+      renderProgress();
+      const rows = filteredList();
+      const tbody = $("list-tbody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="muted" style="text-align:center;padding:24px;">Filtreye uyan kayıt bulunamadı.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map((r) => `
+        <tr data-hid="${r.hadith_id}">
+          <td class="mono">#${r.sira_no}</td>
+          <td>
+            <b>${esc(r.kitap || "—")}</b> / <span class="mono">${esc(r.no || r.hadith_id)}</span>
+            ${r.tahvil_var_mi ? '<span class="badge b-tahvil" title="Tahvîl var">ح</span>' : ""}
+          </td>
+          <td class="mono muted">${esc(r.tabaka_grubu || "—")}</td>
+          <td class="mono">${r.halka_sayisi}</td>
+          <td><div class="list-isnad ar" lang="ar">${esc(r.isnad_ozet)}</div></td>
+          <td><span class="badge b-${esc(r.durum)}">${esc(DURUM_AD[r.durum] || r.durum)}</span></td>
+          <td style="font-size:12px;">
+            <div>${esc(r.etiketleyen || "—")}</div>
+            <div class="mono muted">${esc(r.tarih || "")}</div>
+          </td>
+          <td><button type="button" class="btn-sm btn-primary" data-open="${r.hadith_id}">Aç</button></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr[data-hid]").forEach((tr) => {
+        tr.addEventListener("click", () => openRecord(Number(tr.dataset.hid)));
+      });
+    }
+
+    function showView(name) {
+      state.aktifView = name;
+      $("view-list").classList.toggle("hidden", name !== "list");
+      $("view-record").classList.toggle("hidden", name !== "record");
+    }
+
+    async function refreshList() {
+      if (state.staticMode) {
+        const d = window.__STATIC_DATA__.liste;
+        state.liste = d.kayitlar;
+        state.ozet = d.ozet_durumlar;
+        renderList();
+        return;
+      }
+      const d = await apiGet("/api/kayitlar");
+      state.liste = d.kayitlar;
+      state.ozet = d.ozet_durumlar;
+      renderList();
+    }
+
+    async function openRecord(hadithId, force) {
+      if (!force && state.dirty && state.aktifView === "record") {
+        if (!window.confirm("Kaydedilmemiş değişiklikler var. Kaydetmeden geçmek istiyor musunuz?")) {
+          return;
+        }
+      }
+      hideBanner();
+      state.splitIdx = null;
+      $("split-panel").classList.add("hidden");
+
+      let data;
+      if (state.staticMode) {
+        data = window.__STATIC_DATA__.kayitDetay;
+      } else {
+        data = await apiGet(`/api/kayit/${hadithId}`);
+      }
+
+      state.aktifHadithId = hadithId;
+      state.aktifSiraNo = data.sira_no;
+      state.aktifSurum = data.surum;
+      state.aktifKayit = JSON.parse(JSON.stringify(data.kayit));
+      state.aktifHadis = data.hadis;
+      state.raviler = Object.assign({}, state.raviler, data.raviler || {});
+      state.komsuBaglantilar = data.komsu_baglantilar || {};
+      state.seciliHalkaIdx = 0;
+      state.aramaSonuclari = [];
+      $("ravi-ara-input").value = "";
+      $("ravi-ara-sonuclar").innerHTML = "";
+      $("ravi-ara-durum").textContent = "";
+
+      setDirty(false);
+      showView("record");
+      renderRecord();
+    }
+
+    function highlightIsnad(text) {
+      const safe = esc(text || "");
+      return safe.replace(/(^|\s)(ح)(?=\s|$|،)/g, '$1<span class="tahvil-mark">$2</span>');
+    }
+
+    function renderRecord() {
+      const k = state.aktifKayit;
+      if (!k) return;
+
+      const idxInList = state.liste.findIndex((r) => r.hadith_id === state.aktifHadithId);
+      $("rec-baslik").textContent =
+        `#${state.aktifSiraNo} / ${state.liste.length} — ${k.kitap || "?"} ${k.no || ""} (id: ${k.hadith_id})`;
+      $("rec-surum-badge").textContent = `Sürüm: ${state.aktifSurum}`;
+      $("btn-onceki").disabled = idxInList <= 0;
+      $("btn-sonraki").disabled = idxInList < 0 || idxInList >= state.liste.length - 1;
+
+      $("rec-isnad-ham").innerHTML = highlightIsnad(k.isnad_ham);
+
+      const h = state.aktifHadis;
+      if (h) {
+        $("rec-kaynak-etiket").textContent = `Kaynak: ${h.kaynak || "veri yok"}`;
+        $("rec-bab-bilgi").textContent = h.bab ? `— Bâb: ${h.bab}` : "";
+        $("rec-metin-ham").textContent = h.metin_ham || "(Veri tabanında metin kaydı yok)";
+        if (h.zincirler && h.zincirler.length > 1) {
+          $("rec-zincirler-bilgi").classList.remove("hidden");
+          $("rec-zincirler-bilgi").innerHTML =
+            `<b>Veri tabanındaki ek zincirler (${h.zincirler.length}):</b> ` +
+            h.zincirler.map((z) => `<span class="badge b-kaynak">${esc(z.tur)} #${z.zincir_no}</span>`).join(" ");
+        } else {
+          $("rec-zincirler-bilgi").classList.add("hidden");
+        }
+      } else {
+        $("rec-kaynak-etiket").textContent = "Hadis ön izlemesi: veri yok";
+        $("rec-bab-bilgi").textContent = "";
+        $("rec-metin-ham").textContent = "(Bu hadith_id için veri tabanında kayıt bulunamadı)";
+        $("rec-zincirler-bilgi").classList.add("hidden");
+      }
+
+      $("rec-durum").value = k.durum || "etiketlenmedi";
+      $("rec-tahvil").checked = Boolean(k.tahvil_var_mi);
+      $("rec-etiketleyen").value = k.etiketleyen || getUzmanAdi();
+      $("rec-not").value = k.not || "";
+
+      renderRingsTable();
+      renderInspector();
+    }
+
+    function buildSighaOptions(currentVal) {
+      const sighalar = (state.meta && state.meta.sighalar) || [];
+      let found = currentVal === null || currentVal === undefined || currentVal === "";
+      let html = `<option value="">(Yok / null)</option>`;
+      for (const s of sighalar) {
+        const sel = s.sigha === currentVal ? "selected" : "";
+        if (sel) found = true;
+        html += `<option value="${esc(s.sigha)}" ${sel}>${esc(s.sigha)} — ${esc(s.tur)}</option>`;
+      }
+      if (!found && currentVal) {
+        html += `<option value="${esc(currentVal)}" selected>${esc(currentVal)} (özel)</option>`;
+      }
+      return html;
+    }
+
+    function reindexRings() {
+      const halkalar = state.aktifKayit.beklenen_halkalar;
+      for (let i = 0; i < halkalar.length; i++) {
+        halkalar[i].sira = i;
+      }
+    }
+
+    function renderRingsTable() {
+      const halkalar = state.aktifKayit.beklenen_halkalar || [];
+      const tahvilAcik = Boolean(state.aktifKayit.tahvil_var_mi);
+      $("th-tahvil").classList.toggle("hidden", !tahvilAcik);
+
+      const tbody = $("rings-tbody");
+      if (!halkalar.length) {
+        tbody.innerHTML = `<tr><td colspan="${tahvilAcik ? 6 : 5}" class="muted" style="text-align:center;padding:18px;">Halka yok. Yukarıdan yeni halka ekleyin.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = halkalar.map((h, idx) => {
+        const isSel = idx === state.seciliHalkaIdx;
+        const rid = h.ravi_id;
+        const r = rid != null ? state.raviler[String(rid)] : null;
+        let raviHtml = "";
+        if (rid != null) {
+          const ad = (r && r.tam_ad) || h.tam_ad || `ravi_id=${rid}`;
+          const tno = (r && r.takrib_no != null) ? r.takrib_no : h.takrib_no;
+          const metaParca = [];
+          if (r && r.vefat != null) metaParca.push(`ö. ${r.vefat}`);
+          if (r && r.tabaka != null) metaParca.push(`T${r.tabaka}`);
+          if (tno != null) metaParca.push(`Takrîb #${tno}`);
+          raviHtml = `
+            <div class="ring-ravi-name ar" lang="ar">${esc(ad)}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;">
+              <span class="badge b-kaynak">id:${rid}</span>
+              ${metaParca.length ? `<span class="muted mono">${esc(metaParca.join(" · "))}</span>` : ""}
+              <span class="badge ${h.emin_mi ? "b-emin" : "b-suphe"}">${h.emin_mi ? "Emin" : "Emin değil"}</span>
+            </div>`;
+        } else if (h.mubhem_mi) {
+          raviHtml = `<span class="badge b-mubhem">Mübhem (null)</span>`;
+        } else {
+          raviHtml = `<span class="badge b-suphe">Bilinmiyor / null</span>`;
+        }
+
+        // Sonraki halkayla DB hoca-talebe bağlantısı
+        let bagBadge = "";
+        if (idx < halkalar.length - 1 && rid != null && halkalar[idx + 1].ravi_id != null) {
+          const key = `${rid}->${halkalar[idx + 1].ravi_id}`;
+          const rel = state.komsuBaglantilar[key];
+          if (rel && rel.kayitli) {
+            bagBadge = `<div style="margin-top:2px;"><span class="badge b-uyum" title="teacher_student tablosunda kayıtlı">↓ hoca kaydı var</span></div>`;
+          }
+        }
+
+        return `
+          <tr class="ring-row ${isSel ? "selected" : ""}" data-idx="${idx}">
+            <td class="ring-sira">${idx}</td>
+            ${tahvilAcik ? `<td><input type="number" min="0" class="ring-tahvil-input" data-field="tahvil_grubu" data-idx="${idx}" value="${h.tahvil_grubu ?? 0}"></td>` : ""}
+            <td>
+              <select class="ring-sigha-select" data-field="sigha" data-idx="${idx}">
+                ${buildSighaOptions(h.sigha)}
+              </select>
+            </td>
+            <td>
+              <input type="text" class="ring-ham-input ar" lang="ar" data-field="ham_ad" data-idx="${idx}" value="${esc(h.ham_ad)}">
+            </td>
+            <td class="ring-ravi-cell">${raviHtml}${bagBadge}</td>
+            <td>
+              <div class="ring-ops">
+                <button type="button" class="btn-xs" data-op="split" data-idx="${idx}" title="Halkayı ikiye böl">Böl</button>
+                <button type="button" class="btn-xs" data-op="merge" data-idx="${idx}" ${idx >= halkalar.length - 1 ? "disabled" : ""} title="Sonraki halkayla birleştir">Birl.</button>
+                <button type="button" class="btn-xs" data-op="add" data-idx="${idx}" title="Altına yeni halka ekle">+</button>
+                <button type="button" class="btn-xs btn-danger" data-op="del" data-idx="${idx}" title="Halkayı sil">Sil</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.ring-row").forEach((tr) => {
+        tr.addEventListener("click", (ev) => {
+          if (ev.target.closest("button")) return;
+          selectRing(Number(tr.dataset.idx));
+        });
+      });
+
+      tbody.querySelectorAll("[data-field='sigha']").forEach((sel) => {
+        sel.addEventListener("change", (ev) => {
+          const i = Number(ev.target.dataset.idx);
+          state.aktifKayit.beklenen_halkalar[i].sigha = ev.target.value || null;
+          setDirty(true);
+        });
+      });
+
+      tbody.querySelectorAll("[data-field='ham_ad']").forEach((inp) => {
+        inp.addEventListener("input", (ev) => {
+          const i = Number(ev.target.dataset.idx);
+          state.aktifKayit.beklenen_halkalar[i].ham_ad = ev.target.value;
+          setDirty(true);
+          if (i === state.seciliHalkaIdx) {
+            $("ins-baslik").textContent = `Halka #${i}: ${ev.target.value}`;
+          }
+        });
+      });
+
+      tbody.querySelectorAll("[data-field='tahvil_grubu']").forEach((inp) => {
+        inp.addEventListener("change", (ev) => {
+          const i = Number(ev.target.dataset.idx);
+          const v = Math.max(0, parseInt(ev.target.value, 10) || 0);
+          state.aktifKayit.beklenen_halkalar[i].tahvil_grubu = v;
+          setDirty(true);
+        });
+      });
+
+      tbody.querySelectorAll("button[data-op]").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const i = Number(btn.dataset.idx);
+          const op = btn.dataset.op;
+          if (op === "split") openSplitPanel(i);
+          else if (op === "merge") mergeRing(i);
+          else if (op === "add") insertRingAt(i + 1);
+          else if (op === "del") deleteRing(i);
+        });
+      });
+    }
+
+    function selectRing(idx) {
+      const halkalar = state.aktifKayit.beklenen_halkalar || [];
+      if (!halkalar.length) {
+        state.seciliHalkaIdx = -1;
+      } else {
+        state.seciliHalkaIdx = Math.max(0, Math.min(idx, halkalar.length - 1));
+      }
+      renderRingsTable();
+      renderInspector();
+    }
+
+    function insertRingAt(idx) {
+      const halkalar = state.aktifKayit.beklenen_halkalar;
+      const yeni = {
+        sira: idx,
+        ham_ad: "",
+        sigha: "عن",
+        ravi_id: null,
+        emin_mi: false,
+        not: null
+      };
+      if (state.aktifKayit.tahvil_var_mi) {
+        yeni.tahvil_grubu = idx > 0 ? (halkalar[idx - 1].tahvil_grubu ?? 0) : 0;
+      }
+      halkalar.splice(idx, 0, yeni);
+      reindexRings();
+      state.seciliHalkaIdx = idx;
+      setDirty(true);
+      renderRingsTable();
+      renderInspector();
+      const inp = document.querySelector(`input[data-field="ham_ad"][data-idx="${idx}"]`);
+      if (inp) inp.focus();
+    }
+
+    function deleteRing(idx) {
+      const halkalar = state.aktifKayit.beklenen_halkalar;
+      halkalar.splice(idx, 1);
+      reindexRings();
+      if (state.seciliHalkaIdx >= halkalar.length) {
+        state.seciliHalkaIdx = Math.max(0, halkalar.length - 1);
+      }
+      state.splitIdx = null;
+      $("split-panel").classList.add("hidden");
+      setDirty(true);
+      renderRingsTable();
+      renderInspector();
+    }
+
+    function mergeRing(idx) {
+      const halkalar = state.aktifKayit.beklenen_halkalar;
+      if (idx < 0 || idx >= halkalar.length - 1) return;
+      const a = halkalar[idx];
+      const b = halkalar[idx + 1];
+      a.ham_ad = `${(a.ham_ad || "").trim()} ${(b.ham_ad || "").trim()}`.trim();
+      if (b.not && !a.not) a.not = b.not;
+      halkalar.splice(idx + 1, 1);
+      reindexRings();
+      state.seciliHalkaIdx = idx;
+      setDirty(true);
+      renderRingsTable();
+      renderInspector();
+    }
+
+    function openSplitPanel(idx) {
+      const h = state.aktifKayit.beklenen_halkalar[idx];
+      const words = (h.ham_ad || "").trim().split(/\s+/).filter(Boolean);
+      if (words.length < 2) {
+        showBanner("warn", "Bölme için ham adda en az iki kelime bulunmalıdır.");
+        return;
+      }
+      state.splitIdx = idx;
+      $("split-title").textContent = `Halka #${idx} bölme — kesim noktasını (✂) tıklayın`;
+      const container = $("split-words");
+      let html = "";
+      for (let w = 0; w < words.length; w++) {
+        html += `<span class="split-word">${esc(words[w])}</span>`;
+        if (w < words.length - 1) {
+          html += `<button type="button" class="split-cut" data-cut="${w + 1}" title="Buradan böl">✂</button>`;
+        }
+      }
+      container.innerHTML = html;
+      container.querySelectorAll(".split-cut").forEach((b) => {
+        b.addEventListener("click", () => {
+          const cut = Number(b.dataset.cut);
+          const ilk = words.slice(0, cut).join(" ");
+          const ikinci = words.slice(cut).join(" ");
+          h.ham_ad = ilk;
+          const yeni = {
+            sira: idx + 1,
+            ham_ad: ikinci,
+            sigha: null,
+            ravi_id: null,
+            emin_mi: false,
+            not: null
+          };
+          if (state.aktifKayit.tahvil_var_mi) {
+            yeni.tahvil_grubu = h.tahvil_grubu ?? 0;
+          }
+          state.aktifKayit.beklenen_halkalar.splice(idx + 1, 0, yeni);
+          reindexRings();
+          state.splitIdx = null;
+          $("split-panel").classList.add("hidden");
+          state.seciliHalkaIdx = idx + 1;
+          setDirty(true);
+          renderRingsTable();
+          renderInspector();
+        });
+      });
+      $("split-panel").classList.remove("hidden");
+    }
+
+    function renderRaviCard(r, opts) {
+      opts = opts || {};
+      if (!r) {
+        return `<div class="ravi-card muted">Veri tabanında kayıt bulunamadı (veri yok).</div>`;
+      }
+      const isSel = Boolean(opts.selected);
+      const dereceHtml = (r.dereceler && r.dereceler.length)
+        ? r.dereceler.map((g) => {
+            const konum = [g.kaynak, g.cilt ? `c. ${g.cilt}` : null, g.sayfa ? `s. ${g.sayfa}` : null]
+              .filter(Boolean).join(", ");
+            return `
+              <div class="grading-box">
+                <div class="grading-lafz ar" lang="ar">${esc(g.lafz)}</div>
+                <div class="grading-src">
+                  <span class="ar" lang="ar">${esc(g.munekkid || "")}</span>
+                  ${g.derece_kodu != null ? `<span class="badge b-kaynak">Derece: ${g.derece_kodu}</span>` : ""}
+                  <span class="badge b-kaynak">${esc(konum || "kaynak: veri yok")}</span>
+                </div>
+              </div>`;
+          }).join("")
+        : `<div class="grading-box muted">Takrîb / cerh-ta'dîl kaydı: veri yok</div>`;
+
+      const uyumBadges = [];
+      if (r.hoca_talebe_uyumu && r.hoca_talebe_uyumu.oncekinin_hocasi) {
+        uyumBadges.push(`<span class="badge b-uyum">Önceki halkanın kayıtlı hocası</span>`);
+      }
+      if (r.hoca_talebe_uyumu && r.hoca_talebe_uyumu.sonrakinin_talebesi) {
+        uyumBadges.push(`<span class="badge b-uyum">Sonraki halkanın kayıtlı talebesi</span>`);
+      }
+
+      const selectBtn = opts.selectable
+        ? `<button type="button" class="btn-sm ${isSel ? "btn-ok" : "btn-primary"}" data-pick-ravi="${r.ravi_id}">
+            ${isSel ? "✓ Seçili" : (opts.shortcut ? `Seç (Alt+${opts.shortcut})` : "Bu Raviyi Seç")}
+           </button>`
+        : "";
+
+      return `
+        <div class="ravi-card ${isSel ? "is-selected" : ""}">
+          <div class="ravi-card-head">
+            <div>
+              <div class="ravi-title ar" lang="ar">${esc(r.tam_ad)}</div>
+              <div class="ravi-ids">
+                <span class="badge b-kaynak">ravi_id: ${r.ravi_id}</span>
+                <span class="badge b-kaynak">takrib_no: ${r.takrib_no != null ? r.takrib_no : "yok"}</span>
+                ${r.rumuz && r.rumuz.length ? `<span class="badge b-tahvil ar" lang="ar">${esc(r.rumuz.join(" "))}</span>` : ""}
+                <span class="badge b-kaynak">kaynak: ${esc(r.kaynak || "veri yok")}</span>
+                ${opts.extraBadge || ""}
+                ${uyumBadges.join("")}
+              </div>
+            </div>
+            <div>${selectBtn}</div>
+          </div>
+          <div class="ravi-meta-grid">
+            <div><b>Künye:</b> <span class="ar" lang="ar">${esc(r.kunye || "—")}</span></div>
+            <div><b>Nisbe:</b> <span class="ar" lang="ar">${esc(r.nisbe || "—")}</span></div>
+            <div><b>Vefat (h.):</b> ${r.vefat != null ? r.vefat : "—"}</div>
+            <div><b>Tabaka:</b> ${r.tabaka != null ? r.tabaka : "—"}</div>
+            <div><b>Şehir:</b> ${esc(r.sehir || "—")}</div>
+            <div><b>Hoca/Talebe:</b> ${r.hoca_sayisi ?? 0} / ${r.talebe_sayisi ?? 0}</div>
+          </div>
+          ${dereceHtml}
+        </div>
+      `;
+    }
+
+    function pickRavi(raviId) {
+      const h = state.aktifKayit.beklenen_halkalar[state.seciliHalkaIdx];
+      if (!h) return;
+      h.ravi_id = raviId;
+      h.mubhem_mi = false;
+      h.emin_mi = true;
+      const r = state.raviler[String(raviId)];
+      if (r) {
+        h.tam_ad = r.tam_ad;
+        h.takrib_no = r.takrib_no ?? null;
+      }
+      setDirty(true);
+      renderRingsTable();
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const halkalar = state.aktifKayit ? (state.aktifKayit.beklenen_halkalar || []) : [];
+      const h = halkalar[state.seciliHalkaIdx];
+      if (!h) {
+        $("ins-bos").classList.remove("hidden");
+        $("ins-govde").classList.add("hidden");
+        return;
+      }
+      $("ins-bos").classList.add("hidden");
+      $("ins-govde").classList.remove("hidden");
+
+      $("ins-baslik").textContent = `Halka #${state.seciliHalkaIdx}: ${h.ham_ad || "(boş)"}`;
+      if (h.on_doldurma_skor != null) {
+        $("ins-skor-badge").classList.remove("hidden");
+        $("ins-skor-badge").textContent = `Ön-doldurma skoru: ${Number(h.on_doldurma_skor).toFixed(3)}`;
+      } else {
+        $("ins-skor-badge").classList.add("hidden");
+      }
+
+      $("ins-emin-degil").checked = !Boolean(h.emin_mi);
+      $("ins-not").value = h.not || "";
+
+      // Seçili ravi kartı
+      if (h.ravi_id != null) {
+        $("ins-secili-kart").innerHTML = renderRaviCard(state.raviler[String(h.ravi_id)], {
+          selected: true,
+          selectable: false
+        });
+      } else if (h.mubhem_mi) {
+        $("ins-secili-kart").innerHTML =
+          `<div class="ravi-card"><b>Mübhem ravi (ravi_id = null, mubhem_mi = true)</b><div class="muted">İsnadın parçası sayılır, ravi eşleme paydasına katılmaz.</div></div>`;
+      } else {
+        $("ins-secili-kart").innerHTML =
+          `<div class="ravi-card"><b>Ravi seçilmedi (ravi_id = null)</b><div class="muted">Aşağıdaki ön-doldurma adaylarından seçin, veri tabanında arayın veya gerekçeyi not alanına yazın.</div></div>`;
+      }
+
+      // Ön-doldurma adayları
+      const adayIds = h.aday_ravi_idler || [];
+      $("ins-on-doldurma-bilgi").textContent = adayIds.length ? `[${adayIds.join(", ")}]` : "aday yok";
+      const adayBox = $("ins-adaylar");
+      if (!adayIds.length) {
+        adayBox.innerHTML = `<div class="muted" style="font-size:12px;">Bu halka için ön-doldurma adayı yok.</div>`;
+      } else {
+        adayBox.innerHTML = adayIds.map((aid, idx) => {
+          const r = state.raviler[String(aid)];
+          const skorBadge = idx === 0 && h.on_doldurma_skor != null
+            ? `<span class="badge b-tahvil">1. aday · skor ${Number(h.on_doldurma_skor).toFixed(3)}</span>`
+            : `<span class="badge b-kaynak">${idx + 1}. aday</span>`;
+          return renderRaviCard(r, {
+            selected: h.ravi_id === aid,
+            selectable: true,
+            shortcut: idx < 3 ? idx + 1 : null,
+            extraBadge: skorBadge
+          });
+        }).join("");
+        adayBox.querySelectorAll("button[data-pick-ravi]").forEach((b) => {
+          b.addEventListener("click", () => pickRavi(Number(b.dataset.pickRavi)));
+        });
+      }
+
+      renderSearchResults();
+    }
+
+    function renderSearchResults() {
+      const h = state.aktifKayit && state.aktifKayit.beklenen_halkalar[state.seciliHalkaIdx];
+      const box = $("ravi-ara-sonuclar");
+      if (!state.aramaSonuclari.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = state.aramaSonuclari.map((r) => {
+        const eslesmeBadge = r.eslesen_varyant
+          ? `<span class="badge b-kaynak ar" lang="ar">eşleşen: ${esc(r.eslesen_varyant)}</span>`
+          : "";
+        return renderRaviCard(r, {
+          selected: Boolean(h && h.ravi_id === r.ravi_id),
+          selectable: true,
+          extraBadge: eslesmeBadge
+        });
+      }).join("");
+      box.querySelectorAll("button[data-pick-ravi]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const rid = Number(b.dataset.pickRavi);
+          const found = state.aramaSonuclari.find((x) => x.ravi_id === rid);
+          if (found) state.raviler[String(rid)] = found;
+          pickRavi(rid);
+        });
+      });
+    }
+
+    async function searchNarrators() {
+      const q = $("ravi-ara-input").value.trim();
+      if (!q) {
+        state.aramaSonuclari = [];
+        $("ravi-ara-durum").textContent = "";
+        renderSearchResults();
+        return;
+      }
+      if (state.staticMode) {
+        $("ravi-ara-durum").textContent = "Statik ön izleme modunda canlı arama kapalıdır.";
+        return;
+      }
+      const halkalar = state.aktifKayit.beklenen_halkalar || [];
+      const idx = state.seciliHalkaIdx;
+      const oncekiId = idx > 0 ? halkalar[idx - 1].ravi_id : null;
+      const sonrakiId = idx < halkalar.length - 1 ? halkalar[idx + 1].ravi_id : null;
+
+      const params = new URLSearchParams({ q, limit: "20" });
+      if (oncekiId != null) params.set("onceki_id", String(oncekiId));
+      if (sonrakiId != null) params.set("sonraki_id", String(sonrakiId));
+
+      $("ravi-ara-durum").textContent = "Aranıyor...";
+      try {
+        const res = await apiGet(`/api/ravi/ara?${params.toString()}`);
+        state.aramaSonuclari = res.sonuclar || [];
+        for (const r of state.aramaSonuclari) {
+          state.raviler[String(r.ravi_id)] = r;
+        }
+        $("ravi-ara-durum").textContent =
+          `${state.aramaSonuclari.length} sonuç (normalize: "${res.sorgu_norm || ""}", kaynak: ${res.kaynak})`;
+        renderSearchResults();
+      } catch (err) {
+        $("ravi-ara-durum").textContent = `Arama hatası: ${err.message}`;
+      }
+    }
+
+    async function saveRecord(overrideDurum, goNext) {
+      if (state.staticMode) {
+        showBanner("warn", "Statik ön izleme modunda kaydetme kapalıdır.");
+        return false;
+      }
+      const k = state.aktifKayit;
+      if (!k) return false;
+
+      if (overrideDurum) {
+        k.durum = overrideDurum;
+        $("rec-durum").value = overrideDurum;
+      } else {
+        k.durum = $("rec-durum").value;
+      }
+      k.tahvil_var_mi = $("rec-tahvil").checked;
+      k.etiketleyen = $("rec-etiketleyen").value.trim() || getUzmanAdi() || null;
+      k.not = $("rec-not").value.trim() || null;
+      reindexRings();
+
+      if (k.durum === "etiketlendi" && !k.etiketleyen) {
+        showBanner("err", "Kaydı 'etiketlendi' olarak kaydetmek için uzman adını (Etiketleyen) girin.");
+        $("rec-etiketleyen").focus();
+        return false;
+      }
+
+      if (k.durum === "atlandi" && !k.not) {
+        const sebep = window.prompt("Atlama gerekçesini yazın (ör. bozuk metin / isnad eksik):", "");
+        if (sebep === null) return false;
+        k.not = sebep.trim() || "atlandı";
+        $("rec-not").value = k.not;
+      }
+
+      try {
+        const res = await apiPut(`/api/kayit/${state.aktifHadithId}`, {
+          surum: state.aktifSurum,
+          kayit: k
+        });
+        state.aktifSurum = res.surum;
+        state.aktifKayit = JSON.parse(JSON.stringify(res.kayit));
+        state.raviler = Object.assign({}, state.raviler, res.raviler || {});
+        state.komsuBaglantilar = res.komsu_baglantilar || {};
+        setDirty(false);
+        await refreshList();
+        renderRecord();
+        showBanner("ok", `Kaydedildi (Sürüm ${res.surum}, yedek: ${res.yedek_dosya}).`);
+
+        if (goNext) {
+          await navigateRelative(1);
+        }
+        return true;
+      } catch (err) {
+        if (err.status === 409) {
+          showBanner("warn", err.message, [], {
+            label: "Güncel Kaydı Yenile",
+            onClick: () => openRecord(state.aktifHadithId, true)
+          });
+        } else if (err.status === 400 && err.data && err.data.hatalar) {
+          showBanner("err", err.data.hata || "Doğrulama hatası", err.data.hatalar);
+        } else {
+          showBanner("err", `Kaydetme hatası: ${err.message}`);
+        }
+        return false;
+      }
+    }
+
+    async function navigateRelative(delta) {
+      const idx = state.liste.findIndex((r) => r.hadith_id === state.aktifHadithId);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < state.liste.length) {
+        await openRecord(state.liste[nextIdx].hadith_id);
+      }
+    }
+
+    function bindEvents() {
+      $("uzman-ad-input").addEventListener("change", () => {
+        try { localStorage.setItem("hadis_etiketleyen", $("uzman-ad-input").value.trim()); } catch (_) {}
+      });
+
+      $("btn-liste-gorunumu").addEventListener("click", () => {
+        if (state.dirty && state.aktifView === "record") {
+          if (!window.confirm("Kaydedilmemiş değişiklikler var. Listeye dönülsün mü?")) return;
+        }
+        setDirty(false);
+        showView("list");
+        renderList();
+      });
+      $("btn-geri-liste").addEventListener("click", () => $("btn-liste-gorunumu").click());
+
+      $("btn-kisayollar").addEventListener("click", () => $("modal-kisayol").classList.toggle("hidden"));
+      $("btn-modal-kapat").addEventListener("click", () => $("modal-kisayol").classList.add("hidden"));
+      $("modal-kisayol").addEventListener("click", (ev) => {
+        if (ev.target === $("modal-kisayol")) $("modal-kisayol").classList.add("hidden");
+      });
+
+      // Liste filtreleri
+      $("durum-filtreleri").querySelectorAll(".pill").forEach((p) => {
+        p.addEventListener("click", () => {
+          $("durum-filtreleri").querySelectorAll(".pill").forEach((x) => x.classList.remove("active"));
+          p.classList.add("active");
+          state.filtreDurum = p.dataset.durum;
+          renderList();
+        });
+      });
+      $("filtre-kitap").addEventListener("change", (ev) => { state.filtreKitap = ev.target.value; renderList(); });
+      $("filtre-tahvil").addEventListener("change", (ev) => { state.filtreTahvil = ev.target.checked; renderList(); });
+      $("filtre-arama").addEventListener("input", (ev) => { state.filtreArama = ev.target.value; renderList(); });
+
+      // Kayıt gezinme ve kaydetme
+      $("btn-onceki").addEventListener("click", () => navigateRelative(-1));
+      $("btn-sonraki").addEventListener("click", () => navigateRelative(1));
+      $("btn-kaydet").addEventListener("click", () => saveRecord(null, false));
+      $("btn-etiketlendi").addEventListener("click", () => saveRecord("etiketlendi", true));
+      $("btn-atlandi").addEventListener("click", () => saveRecord("atlandi", false));
+
+      $("rec-durum").addEventListener("change", () => { state.aktifKayit.durum = $("rec-durum").value; setDirty(true); });
+      $("rec-tahvil").addEventListener("change", () => {
+        state.aktifKayit.tahvil_var_mi = $("rec-tahvil").checked;
+        setDirty(true);
+        renderRingsTable();
+      });
+      $("rec-etiketleyen").addEventListener("input", () => { state.aktifKayit.etiketleyen = $("rec-etiketleyen").value; setDirty(true); });
+      $("rec-not").addEventListener("input", () => { state.aktifKayit.not = $("rec-not").value; setDirty(true); });
+
+      $("btn-halka-ekle-basa").addEventListener("click", () => insertRingAt(0));
+      $("btn-halka-ekle-sona").addEventListener("click", () => insertRingAt(state.aktifKayit.beklenen_halkalar.length));
+      $("btn-split-kapat").addEventListener("click", () => { state.splitIdx = null; $("split-panel").classList.add("hidden"); });
+
+      // Aktif halka kontrolleri
+      $("ins-emin-degil").addEventListener("change", () => {
+        const h = state.aktifKayit.beklenen_halkalar[state.seciliHalkaIdx];
+        if (!h) return;
+        h.emin_mi = !$("ins-emin-degil").checked;
+        setDirty(true);
+        renderRingsTable();
+      });
+
+      $("btn-mubhem").addEventListener("click", () => {
+        const h = state.aktifKayit.beklenen_halkalar[state.seciliHalkaIdx];
+        if (!h) return;
+        h.ravi_id = null;
+        h.takrib_no = null;
+        h.tam_ad = null;
+        h.mubhem_mi = true;
+        h.emin_mi = true;
+        if (!h.not) h.not = "mübhem ravi";
+        setDirty(true);
+        renderRingsTable();
+        renderInspector();
+        $("ins-not").focus();
+      });
+
+      $("btn-bilinmiyor").addEventListener("click", () => {
+        const h = state.aktifKayit.beklenen_halkalar[state.seciliHalkaIdx];
+        if (!h) return;
+        h.ravi_id = null;
+        h.takrib_no = null;
+        h.tam_ad = null;
+        h.mubhem_mi = false;
+        h.emin_mi = false;
+        setDirty(true);
+        renderRingsTable();
+        renderInspector();
+        $("ins-not").focus();
+      });
+
+      $("ins-not").addEventListener("input", () => {
+        const h = state.aktifKayit.beklenen_halkalar[state.seciliHalkaIdx];
+        if (!h) return;
+        h.not = $("ins-not").value || null;
+        setDirty(true);
+      });
+
+      $("btn-ravi-ara").addEventListener("click", searchNarrators);
+      $("ravi-ara-input").addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          searchNarrators();
+        }
+      });
+      $("ravi-ara-input").addEventListener("input", () => {
+        clearTimeout(state.aramaTimer);
+        state.aramaTimer = setTimeout(() => {
+          if ($("ravi-ara-input").value.trim().length >= 2) searchNarrators();
+        }, 280);
+      });
+
+      // Klavye kısayolları
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          $("modal-kisayol").classList.add("hidden");
+          $("split-panel").classList.add("hidden");
+          return;
+        }
+        const tag = (ev.target && ev.target.tagName || "").toLowerCase();
+        const inInput = tag === "input" || tag === "textarea" || tag === "select";
+
+        if (ev.key === "?" && !inInput) {
+          ev.preventDefault();
+          $("modal-kisayol").classList.toggle("hidden");
+          return;
+        }
+
+        if (state.aktifView !== "record") return;
+
+        if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") {
+          ev.preventDefault();
+          saveRecord(null, false);
+        } else if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+          ev.preventDefault();
+          saveRecord("etiketlendi", true);
+        } else if (ev.altKey && (ev.key === "ArrowRight" || ev.key.toLowerCase() === "n")) {
+          ev.preventDefault();
+          navigateRelative(1);
+        } else if (ev.altKey && (ev.key === "ArrowLeft" || ev.key.toLowerCase() === "p")) {
+          ev.preventDefault();
+          navigateRelative(-1);
+        } else if (ev.altKey && (ev.key === "ArrowDown" || ev.key.toLowerCase() === "j")) {
+          ev.preventDefault();
+          selectRing(state.seciliHalkaIdx + 1);
+        } else if (ev.altKey && (ev.key === "ArrowUp" || ev.key.toLowerCase() === "k")) {
+          ev.preventDefault();
+          selectRing(state.seciliHalkaIdx - 1);
+        } else if (ev.altKey && ["1", "2", "3"].includes(ev.key)) {
+          const h = state.aktifKayit && state.aktifKayit.beklenen_halkalar[state.seciliHalkaIdx];
+          const adaylar = (h && h.aday_ravi_idler) || [];
+          const i = Number(ev.key) - 1;
+          if (adaylar[i] != null) {
+            ev.preventDefault();
+            pickRavi(adaylar[i]);
+          }
+        } else if (ev.altKey && ev.key.toLowerCase() === "e") {
+          ev.preventDefault();
+          $("ins-emin-degil").click();
+        } else if (ev.altKey && ev.key.toLowerCase() === "m") {
+          ev.preventDefault();
+          $("btn-mubhem").click();
+        } else if (ev.altKey && ev.key.toLowerCase() === "f") {
+          ev.preventDefault();
+          $("ravi-ara-input").focus();
+          $("ravi-ara-input").select();
+        } else if (ev.altKey && ev.key.toLowerCase() === "l") {
+          ev.preventDefault();
+          $("btn-liste-gorunumu").click();
+        }
+      });
+
+      window.addEventListener("beforeunload", (ev) => {
+        if (state.dirty) {
+          ev.preventDefault();
+          ev.returnValue = "";
+        }
+      });
+    }
+
+    async function init() {
+      bindEvents();
+      if (state.staticMode) {
+        $("static-notice").classList.remove("hidden");
+        state.meta = window.__STATIC_DATA__.meta;
+        $("meta-dosya-bilgi").textContent = `${state.meta.gold_dosya} · ${state.meta.db_dosya}`;
+        $("uzman-ad-input").value = state.meta.varsayilan_etiketleyen || "";
+        await refreshList();
+        await openRecord(window.__STATIC_DATA__.kayitDetay.kayit.hadith_id, true);
+        return;
+      }
+
+      try {
+        state.meta = await apiGet("/api/meta");
+        $("meta-dosya-bilgi").textContent = `${state.meta.gold_dosya} · ${state.meta.db_dosya} (salt okunur)`;
+        let savedUzman = "";
+        try { savedUzman = localStorage.getItem("hadis_etiketleyen") || ""; } catch (_) {}
+        $("uzman-ad-input").value = state.meta.varsayilan_etiketleyen || savedUzman;
+        await refreshList();
+      } catch (err) {
+        showBanner("err", `Başlatma hatası: ${err.message}`);
+      }
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>

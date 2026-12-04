@@ -1,0 +1,8 @@
+kaynak_id: hadith_narrators
+Ad: Hadith Narrators (Kaggle fahd09/hadith-narrators, muslimscholars.info kaynaklı açık kopya)
+Kaynak URL: https://raw.githubusercontent.com/Gassandrid/Isnad-Network-Analysis/c9e73a89552b768ed92fb0ba1caf3d2822a05e02/all_rawis.csv
+Orijinal Kaggle URL: https://www.kaggle.com/datasets/fahd09/hadith-narrators
+İndirme tarihi: 2026-12-03
+Sürüm/commit: c9e73a89552b768ed92fb0ba1caf3d2822a05e02 (2025-12-11)
+Lisans: Kaggle veri kümesi "CC0: Public Domain" (Kaggle API licenseName, 2026-12-04). Not: veri muslimscholars.info sitesinden kazınmış; o sitenin kullanım koşulları ayrıca belirsiz. Kullanılan dosya GitHub aynası (Gassandrid), Kaggle sürümü 1 (2018-08-20) ile aynı olduğu varsayılıyor.
+Kapsam: 24.326 ravi (muslimscholars.info); 24.287 Arapça isim, 13.104 hoca kaydı, 6.124 talebe kaydı, 3.951 vefat yılı, 8.109 Takrîb rumuzlu kayıt (2.379 Buhârî/Müslim: خ/م/ع). Yerel ~/.kaggle/kaggle.json bulunmadığı için açık GitHub aynasından indirildi.

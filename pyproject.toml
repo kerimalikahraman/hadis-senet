@@ -1,0 +1,16 @@
+[project]
+name = "hadis-senet"
+version = "0.1.0"
+description = "Hadis senet analizi için MCP sunucusu"
+requires-python = ">=3.11"
+dependencies = ["mcp[cli]>=2.3,<3", "rapidfuzz", "networkx"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+hadis-mcp = "hadis_mcp.server:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
