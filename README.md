@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Hadis Senet: isnad analizi için MCP sunucusu" width="100%">
+</p>
+
+<p align="center">
+  <img alt="Lisans: MIT" src="https://img.shields.io/badge/lisans-MIT-1f6b52">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-10241f">
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-14%20ara%C3%A7-b0832b">
+  <img alt="Testler" src="https://img.shields.io/badge/testler-278%20ge%C3%A7ti-1f6b52">
+</p>
+
 # Hadis Senet Analiz Sistemi (`hadis-senet`)
 
 Hadis isnadlarını çözümleyen, ravileri veri tabanından tanıyan, ittisal ve cerh-ta'dîl bilgisini kaynağıyla birlikte veren bir **MCP (Model Context Protocol)** sunucusu. Kur'ân-ı Kerîm metni, 19 meal, Elmalılı tefsiri ve ayet–hadis bağları da aynı sunucudan aranabilir.
@@ -10,6 +21,36 @@ Claude gibi bir yapay zekâ istemcisi isnadı okur ve rapor yazar. Ravi, tarih v
 > 3. Her araç çıktısı bir `kaynak` alanı taşır (kitap/cilt/sayfa ya da kaynak kimliği).
 > 4. Ravi eşlemesi emin değilse tek sonuç uydurmaz. Aday listesi, skor ve gerekçe döner.
 > 5. Orijinal harekeli metin saklanır. Arama normalize edilmiş kopya üzerinde yapılır.
+
+## Örnek
+
+Sahîh-i Buhârî'nin ilk hadisi için `analyze_isnad` aracının gerçek çıktısı:
+- Her halka veri tabanındaki bir raviye bağlı; vefat yılı, tabaka ve Takrîb mertebesi de oradan geliyor.
+- Halkalar arasındaki oklar ittisal kontrolünün sonucunu gösteriyor.
+
+<p align="center">
+  <img src="docs/assets/isnad-ornegi.svg" alt="Buhârî 1 isnadı: halkalar, sîgalar ve ittisal sonucu" width="100%">
+</p>
+
+Bu görsel elle çizilmedi; `.venv/bin/python -m docs.olustur` veri tabanından üretiyor. Tıklanabilir sürümü tanıtım sayfasında (`docs/index.html`): bir raviye tıklanınca kaydı, bir bağlantıya tıklanınca ittisal gerekçeleri görünüyor.
+
+## Mimari
+
+```mermaid
+flowchart LR
+    subgraph K["Kaynaklar · data/raw/"]
+        K1[Open Hadith Data]
+        K2[OpenITI<br/>15 kitap · Takrîb]
+        K3[Ravi veri seti]
+        K4[Tanzil<br/>metin · 19 meal]
+        K5[YEK<br/>Elmalılı tefsiri]
+    end
+    E["ETL · etl/<br/>ayrıştırma · ravi eşleme<br/>ayet–hadis bağları"]
+    D[("hadis.db<br/>SQLite + FTS5")]
+    M["MCP sunucusu<br/>hadis_mcp/ · 14 araç"]
+    C["Claude ve diğer<br/>MCP istemcileri"]
+    K --> E --> D --> M <--> C
+```
 
 ## Kapsam
 
@@ -161,6 +202,7 @@ eval/             değerlendirme betikleri, altın set taslağı, uzman etiketle
 tests/            birim ve entegrasyon testleri
 data/raw/         ham kaynaklar (depoda yalnızca SOURCE.txt dosyaları var)
 data/processed/   veri tabanı ve elle gözden geçirme listeleri (CSV)
+docs/            GitHub Pages tanıtım sayfası ve README görselleri (docs/olustur.py ile üretilir)
 PLAN.md           proje planı ve faz ölçütleri
 NOTES-*.md        geliştirme turlarının notları
 ```
