@@ -204,7 +204,6 @@ data/raw/         ham kaynaklar (depoda yalnızca SOURCE.txt dosyaları var)
 data/processed/   veri tabanı ve elle gözden geçirme listeleri (CSV)
 docs/            GitHub Pages tanıtım sayfası ve README görselleri (docs/olustur.py ile üretilir)
 PLAN.md           proje planı ve faz ölçütleri
-NOTES-*.md        geliştirme turlarının notları
 ```
 
 ## Durum ve bilinen sınırlar
@@ -214,8 +213,6 @@ NOTES-*.md        geliştirme turlarının notları
 - **Harekesiz metin:** OpenITI kaynaklı 15 kitabın metni harekesiz.
 - **Ayet–hadis bağları:** Otomatik metin eşleşmesidir, tefsir hükmü değildir.
 - **Elmalılı tefsiri:** Dipnotlar alınmadı. PDF'teki bozuk kodlama yüzünden bazı Arapça alıntılar "[Arapça ibare]" olarak işaretli (metnin ~%2,4'ü).
-
-Ayrıntılar [`NOTES-entegrasyon.md`](NOTES-entegrasyon.md) dosyasında.
 
 ## Lisans
 

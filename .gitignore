@@ -21,3 +21,8 @@ agent_logs/
 !data/raw/tanzil_quran/meal/
 data/raw/tanzil_quran/meal/*
 !data/raw/tanzil_quran/meal/meal_listesi.tsv
+
+# Geliştirme notları ve ajan görevleri (yalnızca yerel)
+AGENTS.md
+NOTES-*.md
+tasks/
