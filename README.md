@@ -63,7 +63,36 @@ Testler veri tabanı gerektirmez; küçük bir sentetik fikstür kullanır (`tes
 - Kaynakların bir kısmının lisansı yeniden dağıtıma izin vermiyor ya da belirsiz.
 - Dosyalar GitHub'ın boyut sınırını aşıyor.
 
-Her kaynağın adresi, sürümü (commit/tarih) ve lisansı [`SOURCES.md`](SOURCES.md) dosyasında, ayrıntıları da `data/raw/<kaynak_id>/SOURCE.txt` dosyalarında. Kaynakları bu bilgilerle `data/raw/<kaynak_id>/` altına indirdikten sonra veri tabanını şu sırayla kurun:
+### 1. Kaynakları indirme
+
+Hepsi tek komutla indirilebilir (~380 MB, birkaç dakika). Betik, sürümleri `SOURCES.md`'de kayıtlı olanlarla aynı tutar ve var olan dosyaları atlar:
+
+```bash
+YEK_INSECURE=1 etl/kaynak_indir.sh               # data/raw/ altına
+```
+
+| kaynak_id | Ne | Nereden | Klasöre ne gelir |
+| --- | --- | --- | --- |
+| `open_hadith` | Kütüb-i Sitte, Muvatta', Müsned, Dârimî (harekeli) | [mhashim6/Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data), commit `1515f6cb` | `*.utf8.csv` (klasör yapısı olmadan) ve `LICENSE` |
+| `openiti_hadis` | 15 hadis kitabı (harekesiz) | [OpenITI](https://github.com/OpenITI) yıl depoları; commitler `data/raw/openiti_hadis/commits.txt`'de | Dosya adları `SOURCE.txt`'deki listede |
+| `hadith_narrators` | Ravi listesi, hoca–talebe, vefat | [all_rawis.csv](https://raw.githubusercontent.com/Gassandrid/Isnad-Network-Analysis/c9e73a89552b768ed92fb0ba1caf3d2822a05e02/all_rawis.csv) (Kaggle fahd09/hadith-narrators aynası) | `all_rawis.csv` |
+| `openiti_takrib` | Takrîbü't-Tehzîb | [OpenITI/0875AH](https://github.com/OpenITI/0875AH), commit `ac6118d9` | `0852IbnHajarCasqalani.TaqribTahdhib.JK000121-ara1.completed` |
+| `tanzil_quran` | Kur'an metni, metadata, 19 meal | [tanzil.net/download](https://tanzil.net/download/) ve [tanzil.net/trans](https://tanzil.net/trans/), "txt-2" biçimi | `quran-uthmani.txt`, `quran-simple-clean.txt`, `quran-data.xml`, `meal/<meal_id>.txt` |
+| `yek_elmalili` | Elmalılı, *Hak Dini Kur'an Dili*, 6 cilt PDF | [Türkiye Yazma Eserler Kurumu e-kitap sayfası](https://ekitap.yek.gov.tr/urun/hak-dini-kur-an-dili--cilt-1-4-_743.aspx) (ücretsiz, "İndir") | `cilt1.pdf` … `cilt6.pdf` |
+
+İsteğe bağlı iki kaynak veri tabanına yüklenmez; yalnızca adları verilirse indirilir (`etl/kaynak_indir.sh data/raw openiti_ricel openiti_takrib_alt`):
+- `openiti_ricel`: Tehzîbü'l-Kemâl, Mîzân ve benzeri ricâl/şerh metinleri.
+- `openiti_takrib_alt`: Takrîb'in nüsha karşılaştırması için ek nüshaları.
+
+**Elmalılı'yı elle indirme.**
+- Türkiye Yazma Eserler Kurumu sitesinin sertifika zinciri eksik. Bu yüzden `curl` doğrulama hatası veriyor; tarayıcılar ise sorunsuz açıyor.
+- Betikteki `YEK_INSECURE=1` yalnızca bu siteye bağlanırken doğrulamayı kapatır.
+- Bunu istemezseniz 6 cildi sayfadaki "İndir" düğmelerinden tarayıcıyla indirip `data/raw/yek_elmalili/cilt1.pdf` … `cilt6.pdf` adlarıyla kaydedin. Ardından betiği yeniden çalıştırın; dosyalar var olduğu için atlanır ve yalnızca sha256 denetimi yapılır.
+- Doğrudan PDF adresleri ve beklenen sha256 değerleri [`data/raw/yek_elmalili/SOURCE.txt`](data/raw/yek_elmalili/SOURCE.txt) dosyasında.
+
+### 2. Veri tabanını kurma
+
+Kaynaklar yerindeyse veri tabanını şu sırayla kurun:
 
 ```bash
 DB=data/processed/hadis.db
@@ -155,4 +184,11 @@ Ayrıntılar [`NOTES-entegrasyon.md`](NOTES-entegrasyon.md) dosyasında.
 - Open Hadith Data: ODbL.
 - Tanzil Kur'an metni: CC BY 3.0. Tanzil mealleri yalnızca ticari olmayan kullanım içindir ve tanzil.net'e bağlantı gerektirir.
 - Elmalılı tefsirinin Türkiye Yazma Eserler Kurumu neşri: lisansı belirsiz, yalnızca yerel kullanım. Yeniden dağıtılmamalıdır.
-- Bu veriler ve veri tabanı bu depoda dağıtılmaz.
+- Ham kaynaklar ve veri tabanı bu depoda dağıtılmaz.
+
+Depoda kaynaklardan türetilmiş birkaç küçük dosya var. Bunlar MIT kapsamında değildir ve türedikleri kaynağın lisansına tabidir:
+- **`data/processed/ravi_id_map.csv` ve `data/processed/manual_review_*.csv`:** Ravi adları, tabaka, vefat ve derece bilgisi.
+  - Takrîb'den (OpenITI) türetilenler CC BY-NC-SA 4.0.
+  - Ravi veri setinden (`hadith_narrators`) türetilenler Kaggle'da CC0. Asıl kaynak muslimscholars.info'nun koşulları belirsiz.
+- **`eval/gold/isnad_gold_TASLAK.jsonl`, `eval/etiket_araci/ornek_ekran.html` ve testlerdeki kısa alıntılar:** Buhârî ve Müslim isnad metinleri. Open Hadith Data'dan alındı, lisansı ODbL 1.0 / DbCL 1.0.
+- **`data/raw/tanzil_quran/meal/meal_listesi.tsv`:** Tanzil'in çeviri sayfasından alınmış meal ve mütercim adları.
